@@ -1,6 +1,6 @@
 <?php
 
-namespace LemurAse\Shared\Infrastructure;
+namespace CeibaAse\Shared\Infrastructure;
 
 class EnvironmentGuard
 {

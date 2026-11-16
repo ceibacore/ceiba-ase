@@ -1,9 +1,9 @@
 <?php
 
-namespace LemurAse\Domain\Repositories;
+namespace CeibaAse\Domain\Repositories;
 
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 interface OrderRepositoryInterface
 {

@@ -1,15 +1,15 @@
 <?php
 
-namespace LemurAse\Tests\Unit\Application\UseCases;
+namespace CeibaAse\Tests\Unit\Application\UseCases;
 
 use PHPUnit\Framework\TestCase;
-use LemurAse\Domain\Repositories\OrderRepositoryInterface;
-use LemurAse\Domain\Repositories\SubscriptionRepositoryInterface;
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Domain\ValueObjects\Currency;
+use CeibaAse\Domain\Repositories\OrderRepositoryInterface;
+use CeibaAse\Domain\Repositories\SubscriptionRepositoryInterface;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\ValueObjects\Currency;
 
 class IssueRefundTest extends TestCase
 {

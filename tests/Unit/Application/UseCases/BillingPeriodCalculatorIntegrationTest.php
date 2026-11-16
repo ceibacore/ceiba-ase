@@ -1,14 +1,14 @@
 <?php
 
-namespace LemurAse\Tests\Unit\Application\UseCases;
+namespace CeibaAse\Tests\Unit\Application\UseCases;
 
 use PHPUnit\Framework\TestCase;
-use LemurAse\Domain\Services\BillingPeriodCalculator;
-use LemurAse\Domain\Entities\PlanPrice;
-use LemurAse\Domain\Entities\Subscription;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Domain\ValueObjects\Currency;
+use CeibaAse\Domain\Services\BillingPeriodCalculator;
+use CeibaAse\Domain\Entities\PlanPrice;
+use CeibaAse\Domain\Entities\Subscription;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\ValueObjects\Currency;
 
 class BillingPeriodCalculatorIntegrationTest extends TestCase
 {

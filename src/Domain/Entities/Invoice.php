@@ -1,9 +1,9 @@
 <?php
 
-namespace LemurAse\Domain\Entities;
+namespace CeibaAse\Domain\Entities;
 
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
 
 final class Invoice extends AggregateRoot
 {

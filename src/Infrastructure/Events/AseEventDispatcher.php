@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Events;
+namespace CeibaAse\Infrastructure\Events;
 
-use LemurAse\Infrastructure\Persistence\TableNames;
-use LemurAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\Infrastructure\Persistence\TableNames;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
 use Ramsey\Uuid\Uuid;
 
 /**

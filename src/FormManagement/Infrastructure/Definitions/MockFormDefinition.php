@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\FormManagement\Infrastructure\Definitions;
+namespace CeibaAse\FormManagement\Infrastructure\Definitions;
 
-use LemurAse\FormManagement\Domain\FieldDefinition;
-use LemurAse\FormManagement\Domain\FieldType;
-use LemurAse\FormManagement\Domain\GatewayFormDefinitionInterface;
+use CeibaAse\FormManagement\Domain\FieldDefinition;
+use CeibaAse\FormManagement\Domain\FieldType;
+use CeibaAse\FormManagement\Domain\GatewayFormDefinitionInterface;
 
 final class MockFormDefinition implements GatewayFormDefinitionInterface
 {

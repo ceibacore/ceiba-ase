@@ -2,28 +2,28 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\WebhookManagement;
+namespace CeibaAse\Tests\Unit\WebhookManagement;
 
 use CeibaDB;
-use LemurAse\Domain\Entities\Gateway;
-use LemurAse\Domain\Entities\Invoice;
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\Entities\Plan;
-use LemurAse\Domain\Entities\PlanPrice;
-use LemurAse\Domain\Entities\Subscription;
-use LemurAse\Domain\Repositories\GatewayRepositoryInterface;
-use LemurAse\Domain\Repositories\InvoiceRepositoryInterface;
-use LemurAse\Domain\Repositories\OrderRepositoryInterface;
-use LemurAse\Domain\Repositories\PlanPriceRepositoryInterface;
-use LemurAse\Domain\Repositories\PlanRepositoryInterface;
-use LemurAse\Domain\Repositories\SubscriptionRepositoryInterface;
-use LemurAse\Domain\Repositories\TransactionLogRepositoryInterface;
-use LemurAse\Domain\ValueObjects\Currency;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\WebhookManagement\Application\ProcessWebhookUseCase;
-use LemurAse\WebhookManagement\Domain\PaymentVerificationException;
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\Domain\Entities\Gateway;
+use CeibaAse\Domain\Entities\Invoice;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\Entities\Plan;
+use CeibaAse\Domain\Entities\PlanPrice;
+use CeibaAse\Domain\Entities\Subscription;
+use CeibaAse\Domain\Repositories\GatewayRepositoryInterface;
+use CeibaAse\Domain\Repositories\InvoiceRepositoryInterface;
+use CeibaAse\Domain\Repositories\OrderRepositoryInterface;
+use CeibaAse\Domain\Repositories\PlanPriceRepositoryInterface;
+use CeibaAse\Domain\Repositories\PlanRepositoryInterface;
+use CeibaAse\Domain\Repositories\SubscriptionRepositoryInterface;
+use CeibaAse\Domain\Repositories\TransactionLogRepositoryInterface;
+use CeibaAse\Domain\ValueObjects\Currency;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\WebhookManagement\Application\ProcessWebhookUseCase;
+use CeibaAse\WebhookManagement\Domain\PaymentVerificationException;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
 use PDO;
 use PHPUnit\Framework\TestCase;
 
@@ -144,7 +144,7 @@ final class ProcessWebhookPaymentVerificationTest extends TestCase
                 'id' => $id, 'status' => 'success', 'reference' => "ase-{$id}", 'amount' => $kobo, 'currency' => 'NGN',
                 'metadata' => ['order_id' => $order->id()->uuid(), 'external_client_id' => 'client-1'],
             ]]);
-            return (new \LemurAse\WebhookManagement\Infrastructure\Adapters\PaystackWebhookAdapter())
+            return (new \CeibaAse\WebhookManagement\Infrastructure\Adapters\PaystackWebhookAdapter())
                 ->parse($raw, ['x-paystack-signature' => [hash_hmac('sha512', $raw, $secret)]], ['secret_key' => $secret]);
         };
         $useCase = new ProcessWebhookUseCase(...$this->store->repositories());
@@ -165,7 +165,7 @@ final class ProcessWebhookPaymentVerificationTest extends TestCase
                 'notes' => ['order_id' => $order->id()->uuid()]]],
             'payment' => ['entity' => ['id' => 'pay_9', 'amount' => 149900, 'amount_refunded' => 149900, 'currency' => 'INR']],
         ]]);
-        $event = (new \LemurAse\WebhookManagement\Infrastructure\Adapters\RazorpayWebhookAdapter())->parse($raw,
+        $event = (new \CeibaAse\WebhookManagement\Infrastructure\Adapters\RazorpayWebhookAdapter())->parse($raw,
             ['x-razorpay-signature' => hash_hmac('sha256', $raw, $secret), 'x-razorpay-event-id' => 'evt_r9'], ['webhook_secret' => $secret]);
 
         // The order's external id is the payment link, not pay_9: the refund is matched by order id.

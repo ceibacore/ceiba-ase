@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\FormManagement\Infrastructure;
+namespace CeibaAse\FormManagement\Infrastructure;
 
-use LemurAse\FormManagement\Domain\FieldDefinition;
-use LemurAse\FormManagement\Domain\GatewayFormDefinitionInterface;
-use LemurAse\FormManagement\Infrastructure\Definitions\MockFormDefinition;
-use LemurAse\FormManagement\Infrastructure\Definitions\MercadoPagoFormDefinition;
-use LemurAse\FormManagement\Infrastructure\Definitions\AlipayFormDefinition;
-use LemurAse\FormManagement\Infrastructure\Definitions\PayPalFormDefinition;
-use LemurAse\FormManagement\Infrastructure\Definitions\PaystackFormDefinition;
-use LemurAse\FormManagement\Infrastructure\Definitions\RazorpayFormDefinition;
-use LemurAse\FormManagement\Infrastructure\Definitions\StripeFormDefinition;
+use CeibaAse\FormManagement\Domain\FieldDefinition;
+use CeibaAse\FormManagement\Domain\GatewayFormDefinitionInterface;
+use CeibaAse\FormManagement\Infrastructure\Definitions\MockFormDefinition;
+use CeibaAse\FormManagement\Infrastructure\Definitions\MercadoPagoFormDefinition;
+use CeibaAse\FormManagement\Infrastructure\Definitions\AlipayFormDefinition;
+use CeibaAse\FormManagement\Infrastructure\Definitions\PayPalFormDefinition;
+use CeibaAse\FormManagement\Infrastructure\Definitions\PaystackFormDefinition;
+use CeibaAse\FormManagement\Infrastructure\Definitions\RazorpayFormDefinition;
+use CeibaAse\FormManagement\Infrastructure\Definitions\StripeFormDefinition;
 
 /**
  * Registry of all gateway form definitions.

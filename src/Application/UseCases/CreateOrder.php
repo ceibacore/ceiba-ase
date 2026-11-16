@@ -1,12 +1,12 @@
 <?php
 
-namespace LemurAse\Application\UseCases;
+namespace CeibaAse\Application\UseCases;
 
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\Services\SecurityService;
-use LemurAse\Domain\Repositories\OrderRepositoryInterface;
-use LemurAse\Domain\Repositories\PlanPriceRepositoryInterface;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Services\SecurityService;
+use CeibaAse\Domain\Repositories\OrderRepositoryInterface;
+use CeibaAse\Domain\Repositories\PlanPriceRepositoryInterface;
 
 final class CreateOrder
 {
@@ -50,7 +50,7 @@ final class CreateOrder
 
         $this->orderRepo->save($order);
 
-        \LemurAse\Infrastructure\Events\AseEventDispatcher::dispatch('subscription.created', [
+        \CeibaAse\Infrastructure\Events\AseEventDispatcher::dispatch('subscription.created', [
             'order_id'           => $order->id()->uuid(),
             'external_client_id' => $clientId,
             'plan_price_id'      => $planPriceId,

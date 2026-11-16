@@ -1,10 +1,10 @@
 <?php
 
-namespace LemurAse\Tests\Unit\Domain\Entities;
+namespace CeibaAse\Tests\Unit\Domain\Entities;
 
 use PHPUnit\Framework\TestCase;
-use LemurAse\Domain\Entities\Gateway;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Entities\Gateway;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 class GatewayTest extends TestCase
 {

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\FormManagement\Domain\Events;
+namespace CeibaAse\FormManagement\Domain\Events;
 
-use LemurAse\Shared\Domain\Events\DomainEvent;
+use CeibaAse\Shared\Domain\Events\DomainEvent;
 
 /**
  * Fired when an admin successfully saves or updates a gateway configuration form.

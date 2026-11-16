@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Migrations;
+namespace CeibaAse\Migrations;
 
-use LemurAse\Migration\AseBaseMigration;
+use CeibaAse\Migration\AseBaseMigration;
 
 /**
  * Gateways belong to an account: NULL is the platform (instance owner), 'tenant:{id}' an

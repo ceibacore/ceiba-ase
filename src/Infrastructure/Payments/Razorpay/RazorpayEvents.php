@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments\Razorpay;
+namespace CeibaAse\Infrastructure\Payments\Razorpay;
 
-use LemurAse\Domain\ValueObjects\MinorUnits;
-use LemurAse\Infrastructure\Http\RequestHeaders;
+use CeibaAse\Domain\ValueObjects\MinorUnits;
+use CeibaAse\Infrastructure\Http\RequestHeaders;
 
 /**
  * Maps verified Razorpay events to ceiba-ase actions. Checkout uses Payment Links.

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Payments;
+namespace CeibaAse\Tests\Unit\Payments;
 
-use LemurAse\Infrastructure\Payments\GatewayAdapterRegistry;
-use LemurAse\Infrastructure\Payments\MockAdapter;
+use CeibaAse\Infrastructure\Payments\GatewayAdapterRegistry;
+use CeibaAse\Infrastructure\Payments\MockAdapter;
 use PHPUnit\Framework\TestCase;
 
 final class MockGatewayGuardTest extends TestCase

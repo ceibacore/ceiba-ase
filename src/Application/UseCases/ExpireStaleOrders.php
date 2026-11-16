@@ -1,8 +1,8 @@
 <?php
 
-namespace LemurAse\Application\UseCases;
+namespace CeibaAse\Application\UseCases;
 
-use LemurAse\Domain\Repositories\OrderRepositoryInterface;
+use CeibaAse\Domain\Repositories\OrderRepositoryInterface;
 
 final class ExpireStaleOrders
 {

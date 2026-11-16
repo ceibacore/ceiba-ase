@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Infrastructure\Payments;
+namespace CeibaAse\Tests\Unit\Infrastructure\Payments;
 
 use PHPUnit\Framework\TestCase;
-use LemurAse\Infrastructure\Payments\AlipayAdapter;
+use CeibaAse\Infrastructure\Payments\AlipayAdapter;
 
 class AlipayAdapterTest extends TestCase
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Domain\Gateways;
+namespace CeibaAse\Domain\Gateways;
 
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
 
 /**
  * What a gateway needs to charge: subscription orders and one-time payments both are.

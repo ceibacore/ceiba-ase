@@ -1,11 +1,11 @@
 <?php
 
-namespace LemurAse\Infrastructure\Persistence;
+namespace CeibaAse\Infrastructure\Persistence;
 
-use LemurAse\Domain\Entities\Subscription;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\Repositories\SubscriptionRepositoryInterface;
-use LemurAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\Domain\Entities\Subscription;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Repositories\SubscriptionRepositoryInterface;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
 
 final class CeibaSubscriptionRepository implements SubscriptionRepositoryInterface
 {

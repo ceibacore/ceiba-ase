@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\WebhookManagement\Infrastructure\Adapters;
+namespace CeibaAse\WebhookManagement\Infrastructure\Adapters;
 
-use LemurAse\Infrastructure\Payments\Paystack\PaystackClient;
-use LemurAse\Infrastructure\Payments\Paystack\PaystackEvents;
-use LemurAse\Infrastructure\Payments\Paystack\PaystackSignature;
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
-use LemurAse\WebhookManagement\Domain\WebhookSignatureException;
+use CeibaAse\Infrastructure\Payments\Paystack\PaystackClient;
+use CeibaAse\Infrastructure\Payments\Paystack\PaystackEvents;
+use CeibaAse\Infrastructure\Payments\Paystack\PaystackSignature;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\WebhookManagement\Domain\WebhookSignatureException;
 
 /** Paystack webhooks: verified over the raw body with the secret key, then normalized. Config: secret_key. */
 final class PaystackWebhookAdapter implements WebhookAdapterInterface

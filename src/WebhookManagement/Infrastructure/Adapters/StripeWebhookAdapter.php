@@ -1,9 +1,9 @@
 <?php
 
-namespace LemurAse\WebhookManagement\Infrastructure\Adapters;
+namespace CeibaAse\WebhookManagement\Infrastructure\Adapters;
 
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
-use LemurAse\Domain\ValueObjects\MinorUnits;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\Domain\ValueObjects\MinorUnits;
 
 final class StripeWebhookAdapter implements WebhookAdapterInterface
 {

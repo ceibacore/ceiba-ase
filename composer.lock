@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "daf227dc8edfe0874f91f0e7e1725a7b",
+    "content-hash": "4a4354854c2c1cd62423c540eb597556",
     "packages": [
         {
             "name": "brick/math",
@@ -68,16 +68,16 @@
         },
         {
             "name": "ceibacore/ceiba-db",
-            "version": "v1.1.0",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/ceibacore/ceiba-db.git",
-                "reference": "d2ea5676cbd0c023edc32b718654cfe9210cc9b5"
+                "reference": "647783fcf9f11eab4c7c2693e0df11df4bfc12ea"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ceibacore/ceiba-db/zipball/d2ea5676cbd0c023edc32b718654cfe9210cc9b5",
-                "reference": "d2ea5676cbd0c023edc32b718654cfe9210cc9b5",
+                "url": "https://api.github.com/repos/ceibacore/ceiba-db/zipball/647783fcf9f11eab4c7c2693e0df11df4bfc12ea",
+                "reference": "647783fcf9f11eab4c7c2693e0df11df4bfc12ea",
                 "shasum": ""
             },
             "require": {
@@ -106,9 +106,9 @@
             "description": "CeibaDB — Lightweight PDO query builder and database abstraction layer for Ceiba Core ecosystem",
             "support": {
                 "issues": "https://github.com/ceibacore/ceiba-db/issues",
-                "source": "https://github.com/ceibacore/ceiba-db/tree/v1.1.0"
+                "source": "https://github.com/ceibacore/ceiba-db/tree/v2.0.0"
             },
-            "time": "2026-11-08T03:48:24+00:00"
+            "time": "2026-11-16T07:23:07+00:00"
         },
         {
             "name": "guzzlehttp/guzzle",

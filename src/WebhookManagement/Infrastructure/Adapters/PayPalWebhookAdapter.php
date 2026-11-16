@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\WebhookManagement\Infrastructure\Adapters;
+namespace CeibaAse\WebhookManagement\Infrastructure\Adapters;
 
-use LemurAse\Infrastructure\Payments\PayPal\PayPalOrders;
-use LemurAse\Infrastructure\Payments\PayPal\PayPalWebhookGuard;
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\Infrastructure\Payments\PayPal\PayPalOrders;
+use CeibaAse\Infrastructure\Payments\PayPal\PayPalWebhookGuard;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
 
 /**
  * PayPal webhook adapter.

@@ -1,11 +1,11 @@
 <?php
 
-namespace LemurAse\Infrastructure\Persistence;
+namespace CeibaAse\Infrastructure\Persistence;
 
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\Repositories\CustomPriceRepositoryInterface;
-use LemurAse\Shared\Infrastructure\CeibaInstance;
-use LemurAse\Infrastructure\Persistence\TableNames;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Repositories\CustomPriceRepositoryInterface;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\Infrastructure\Persistence\TableNames;
 
 final class CeibaCustomPriceRepository implements CustomPriceRepositoryInterface
 {

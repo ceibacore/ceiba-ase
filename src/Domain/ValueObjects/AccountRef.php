@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Domain\ValueObjects;
+namespace CeibaAse\Domain\ValueObjects;
 
 /**
  * Owner of gateway credentials and payments. null is the platform (instance owner);

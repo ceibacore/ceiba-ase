@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] - 2026-11-16
+
+### Removed
+- **Breaking:** the `LemurAse` namespace, the `Lemur*Repository` and `LemurInstance` aliases and the `lemur:*` commands. Everything is `CeibaAse` (repositories `Ceiba*Repository`). Requires `ceibacore/ceiba-db` ^2.0.
+
 ## [1.9.1] - 2026-11-09
 
 ### Fixed

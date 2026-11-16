@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\FormManagement\UI;
+namespace CeibaAse\FormManagement\UI;
 
-use LemurAse\FormManagement\Domain\FieldDefinition;
-use LemurAse\FormManagement\Domain\FieldType;
-use LemurAse\FormManagement\Domain\GatewayFormDefinitionInterface;
+use CeibaAse\FormManagement\Domain\FieldDefinition;
+use CeibaAse\FormManagement\Domain\FieldType;
+use CeibaAse\FormManagement\Domain\GatewayFormDefinitionInterface;
 
 /**
  * AbstractFormManager — Reusable base for all ASE form managers.

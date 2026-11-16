@@ -1,6 +1,6 @@
 <?php
 
-namespace LemurAse\WebhookManagement\Domain;
+namespace CeibaAse\WebhookManagement\Domain;
 
 /**
  * Represents a normalized webhook event within ASE.

@@ -1,14 +1,14 @@
 <?php
 
-namespace LemurAse\Infrastructure\Persistence;
+namespace CeibaAse\Infrastructure\Persistence;
 
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Domain\ValueObjects\Currency;
-use LemurAse\Domain\Repositories\OrderRepositoryInterface;
-use LemurAse\Shared\Infrastructure\CeibaInstance;
-use LemurAse\Infrastructure\Persistence\TableNames;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\ValueObjects\Currency;
+use CeibaAse\Domain\Repositories\OrderRepositoryInterface;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\Infrastructure\Persistence\TableNames;
 
 final class CeibaOrderRepository implements OrderRepositoryInterface
 {

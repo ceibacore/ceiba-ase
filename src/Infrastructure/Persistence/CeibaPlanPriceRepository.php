@@ -1,14 +1,14 @@
 <?php
 
-namespace LemurAse\Infrastructure\Persistence;
+namespace CeibaAse\Infrastructure\Persistence;
 
-use LemurAse\Domain\Entities\PlanPrice;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Domain\ValueObjects\Currency;
-use LemurAse\Domain\Repositories\PlanPriceRepositoryInterface;
-use LemurAse\Shared\Infrastructure\CeibaInstance;
-use LemurAse\Infrastructure\Persistence\TableNames;
+use CeibaAse\Domain\Entities\PlanPrice;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\ValueObjects\Currency;
+use CeibaAse\Domain\Repositories\PlanPriceRepositoryInterface;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\Infrastructure\Persistence\TableNames;
 
 final class CeibaPlanPriceRepository implements PlanPriceRepositoryInterface
 {

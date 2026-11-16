@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Migration;
+namespace CeibaAse\Migration;
 
 /**
  * Abstract base class for all ASE migrations.

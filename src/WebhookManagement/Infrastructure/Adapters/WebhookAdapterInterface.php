@@ -1,8 +1,8 @@
 <?php
 
-namespace LemurAse\WebhookManagement\Infrastructure\Adapters;
+namespace CeibaAse\WebhookManagement\Infrastructure\Adapters;
 
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
 
 /**
  * Interface for gateway-specific webhook handlers.

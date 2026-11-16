@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Migration;
+namespace CeibaAse\Migration;
 
 /**
  * Immutable result object returned by AseMigrationRunner methods.

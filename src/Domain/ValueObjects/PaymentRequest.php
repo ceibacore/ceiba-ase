@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Domain\ValueObjects;
+namespace CeibaAse\Domain\ValueObjects;
 
 /** What a host application asks ceiba-ase to charge (AseManager::createPayment). */
 final class PaymentRequest

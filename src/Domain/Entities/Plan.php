@@ -1,8 +1,8 @@
 <?php
 
-namespace LemurAse\Domain\Entities;
+namespace CeibaAse\Domain\Entities;
 
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 final class Plan extends AggregateRoot
 {

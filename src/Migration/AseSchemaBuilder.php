@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Migration;
+namespace CeibaAse\Migration;
 
-use LemurAse\Migration\Dialect\AseDialectInterface;
-use LemurAse\Migration\Dialect\MySQLDialect;
+use CeibaAse\Migration\Dialect\AseDialectInterface;
+use CeibaAse\Migration\Dialect\MySQLDialect;
 
 /**
  * DDL builder and executor.

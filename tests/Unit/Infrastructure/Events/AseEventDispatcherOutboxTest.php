@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Infrastructure\Events;
+namespace CeibaAse\Tests\Unit\Infrastructure\Events;
 
 use CeibaDB;
-use LemurAse\Infrastructure\Events\AseEventDispatcher;
+use CeibaAse\Infrastructure\Events\AseEventDispatcher;
 use PDO;
 use PHPUnit\Framework\TestCase;
 

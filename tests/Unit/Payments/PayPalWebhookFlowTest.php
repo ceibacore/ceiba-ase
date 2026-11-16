@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Payments;
+namespace CeibaAse\Tests\Unit\Payments;
 
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
@@ -10,8 +10,8 @@ use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Exception\ClientException;
-use LemurAse\Infrastructure\Http\HttpClientFactory;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\PayPalWebhookAdapter;
+use CeibaAse\Infrastructure\Http\HttpClientFactory;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\PayPalWebhookAdapter;
 use PHPUnit\Framework\TestCase;
 
 final class PayPalWebhookFlowTest extends TestCase

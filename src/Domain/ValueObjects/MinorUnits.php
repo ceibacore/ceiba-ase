@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Domain\ValueObjects;
+namespace CeibaAse\Domain\ValueObjects;
 
 /**
  * ISO 4217 minor-unit conversion. Payment APIs such as Stripe and Antom/Alipay

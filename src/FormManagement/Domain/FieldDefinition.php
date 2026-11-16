@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\FormManagement\Domain;
+namespace CeibaAse\FormManagement\Domain;
 
 /**
  * Immutable value object describing a single form field.

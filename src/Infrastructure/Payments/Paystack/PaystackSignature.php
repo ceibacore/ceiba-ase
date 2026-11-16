@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments\Paystack;
+namespace CeibaAse\Infrastructure\Payments\Paystack;
 
-use LemurAse\Infrastructure\Http\RequestHeaders;
+use CeibaAse\Infrastructure\Http\RequestHeaders;
 
 /**
  * Paystack signs every webhook with x-paystack-signature: HMAC-SHA512 of the exact raw

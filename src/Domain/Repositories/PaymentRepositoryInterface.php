@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Domain\Repositories;
+namespace CeibaAse\Domain\Repositories;
 
-use LemurAse\Domain\Entities\Payment;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Entities\Payment;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 interface PaymentRepositoryInterface
 {

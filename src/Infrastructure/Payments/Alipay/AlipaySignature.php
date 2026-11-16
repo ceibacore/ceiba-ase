@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments\Alipay;
+namespace CeibaAse\Infrastructure\Payments\Alipay;
 
 /**
  * Verifies Antom/Alipay notification signatures (RSA-SHA256 over

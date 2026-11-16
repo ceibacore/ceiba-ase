@@ -2,10 +2,10 @@
 
 namespace Tests\Integration;
 
-use LemurAse\Domain\Repositories\PlanRepositoryInterface;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Infrastructure\Persistence\LemurPlanRepository;
-use LemurAse\Shared\LemurInstance;
+use CeibaAse\Domain\Repositories\PlanRepositoryInterface;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Infrastructure\Persistence\CeibaPlanRepository;
+use CeibaAse\Shared\CeibaInstance;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -26,15 +26,15 @@ final class PlanMetadataMigrationTest extends TestCase
         // Use test database connection (defined in phpunit.xml)
         $this->pdo = $this->getTestPdo();
         
-        // Initialize LemurInstance with test PDO
-        LemurInstance::boot([
+        // Initialize CeibaInstance with test PDO
+        CeibaInstance::boot([
             'db' => [
                 'pdo' => $this->pdo,
                 'prefix' => 'ase_'
             ]
         ]);
 
-        $this->planRepo = new LemurPlanRepository();
+        $this->planRepo = new CeibaPlanRepository();
     }
 
     /**
@@ -63,7 +63,7 @@ final class PlanMetadataMigrationTest extends TestCase
         ];
 
         // Create and save plan with metadata
-        $plan = new \LemurAse\Domain\Entities\Plan(
+        $plan = new \CeibaAse\Domain\Entities\Plan(
             EntityId::generate(),
             'test-metadata-plan',
             'Test Metadata Plan',
@@ -89,7 +89,7 @@ final class PlanMetadataMigrationTest extends TestCase
      */
     public function testPlanWithNullMetadata(): void
     {
-        $plan = new \LemurAse\Domain\Entities\Plan(
+        $plan = new \CeibaAse\Domain\Entities\Plan(
             EntityId::generate(),
             'test-no-metadata',
             'Test No Metadata',
@@ -122,7 +122,7 @@ final class PlanMetadataMigrationTest extends TestCase
             ]
         ];
 
-        $plan = new \LemurAse\Domain\Entities\Plan(
+        $plan = new \CeibaAse\Domain\Entities\Plan(
             EntityId::generate(),
             'test-nested',
             'Test Nested Metadata',
@@ -145,7 +145,7 @@ final class PlanMetadataMigrationTest extends TestCase
         // Attempt to connect using test environment variables or defaults
         $host = getenv('TEST_DB_HOST') ?: 'localhost';
         $port = getenv('TEST_DB_PORT') ?: 3306;
-        $name = getenv('TEST_DB_NAME') ?: 'lemur_ase_test';
+        $name = getenv('TEST_DB_NAME') ?: 'ceiba_ase_test';
         $user = getenv('TEST_DB_USER') ?: 'root';
         $pass = getenv('TEST_DB_PASS') ?: '';
 

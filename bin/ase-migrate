@@ -153,20 +153,20 @@ if ($command === 'make') {
 // ── Bootstrap DB for other commands ──────────────────────────────────────────
 
 try {
-    \LemurAse\Shared\Infrastructure\EnvironmentGuard::check();
+    \CeibaAse\Shared\Infrastructure\EnvironmentGuard::check();
 } catch (\RuntimeException $e) {
     fwrite(STDERR, ase_color("[ERROR] " . $e->getMessage() . "\n", 'red'));
     fwrite(STDERR, "Set the required environment variables before running migrations.\n");
     exit(1);
 }
 
-$db  = \LemurAse\Shared\Infrastructure\LemurInstance::get();
+$db  = \CeibaAse\Shared\Infrastructure\CeibaInstance::get();
 $pdo = $db->pdo();
 
-$runner = new \LemurAse\Migration\AseMigrationRunner(
+$runner = new \CeibaAse\Migration\AseMigrationRunner(
     pdo:            $pdo,
     migrationsPath: $migrationsPath,
-    prefix:         (string) (\LemurAse\Shared\Infrastructure\EnvironmentGuard::get('DB_PREFIX', 'ase_')),
+    prefix:         (string) (\CeibaAse\Shared\Infrastructure\EnvironmentGuard::get('DB_PREFIX', 'ase_')),
     dryRun:         $dryRun
 );
 

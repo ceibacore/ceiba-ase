@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments\Paystack;
+namespace CeibaAse\Infrastructure\Payments\Paystack;
 
-use LemurAse\Infrastructure\Http\HttpClientFactory;
+use CeibaAse\Infrastructure\Http\HttpClientFactory;
 
 /** Paystack REST API (https://api.paystack.co), authenticated with the secret key. */
 final class PaystackClient

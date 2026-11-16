@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments\Paystack;
+namespace CeibaAse\Infrastructure\Payments\Paystack;
 
-use LemurAse\Domain\ValueObjects\MinorUnits;
+use CeibaAse\Domain\ValueObjects\MinorUnits;
 
 /**
  * Maps verified Paystack events to ceiba-ase actions.

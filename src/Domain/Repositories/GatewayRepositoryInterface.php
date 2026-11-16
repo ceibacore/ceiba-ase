@@ -1,9 +1,9 @@
 <?php
 
-namespace LemurAse\Domain\Repositories;
+namespace CeibaAse\Domain\Repositories;
 
-use LemurAse\Domain\Entities\Gateway;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Entities\Gateway;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 interface GatewayRepositoryInterface
 {

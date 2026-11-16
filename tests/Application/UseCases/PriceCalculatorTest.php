@@ -1,14 +1,14 @@
 <?php
 
-namespace LemurAse\Tests\Application\UseCases;
+namespace CeibaAse\Tests\Application\UseCases;
 
 use PHPUnit\Framework\TestCase;
-use LemurAse\Application\UseCases\PriceCalculator;
-use LemurAse\Domain\Repositories\CustomPriceRepositoryInterface;
-use LemurAse\Domain\Entities\PlanPrice;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Domain\ValueObjects\Currency;
+use CeibaAse\Application\UseCases\PriceCalculator;
+use CeibaAse\Domain\Repositories\CustomPriceRepositoryInterface;
+use CeibaAse\Domain\Entities\PlanPrice;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\ValueObjects\Currency;
 
 class PriceCalculatorTest extends TestCase
 {

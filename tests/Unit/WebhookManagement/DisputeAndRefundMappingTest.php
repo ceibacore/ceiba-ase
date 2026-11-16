@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\WebhookManagement;
+namespace CeibaAse\Tests\Unit\WebhookManagement;
 
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
-use LemurAse\Infrastructure\Http\HttpClientFactory;
-use LemurAse\Infrastructure\Payments\Razorpay\RazorpayEvents;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\PayPalWebhookAdapter;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\StripeWebhookAdapter;
+use CeibaAse\Infrastructure\Http\HttpClientFactory;
+use CeibaAse\Infrastructure\Payments\Razorpay\RazorpayEvents;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\PayPalWebhookAdapter;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\StripeWebhookAdapter;
 use PHPUnit\Framework\TestCase;
 
 /** Provider disputes and refunds normalized to DISPUTE_OPENED / DISPUTE_CLOSED / REFUND_PROCESSED. */
@@ -32,7 +32,7 @@ final class DisputeAndRefundMappingTest extends TestCase
         HttpClientFactory::useHandler(null);
     }
 
-    private function stripe(string $type, array $dispute): \LemurAse\WebhookManagement\Domain\WebhookEvent
+    private function stripe(string $type, array $dispute): \CeibaAse\WebhookManagement\Domain\WebhookEvent
     {
         $raw = json_encode(['id' => 'evt_' . $type, 'object' => 'event', 'type' => $type, 'data' => ['object' => $dispute]]);
         $t = (string) time();
@@ -41,7 +41,7 @@ final class DisputeAndRefundMappingTest extends TestCase
             ['webhook_secret' => self::STRIPE_SECRET]);
     }
 
-    private function paypal(array $event): \LemurAse\WebhookManagement\Domain\WebhookEvent
+    private function paypal(array $event): \CeibaAse\WebhookManagement\Domain\WebhookEvent
     {
         $this->http->append(
             new Response(200, [], json_encode(['access_token' => 'tok'])),

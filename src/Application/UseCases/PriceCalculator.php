@@ -1,10 +1,10 @@
 <?php
 
-namespace LemurAse\Application\UseCases;
+namespace CeibaAse\Application\UseCases;
 
-use LemurAse\Domain\Entities\PlanPrice;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Domain\Repositories\CustomPriceRepositoryInterface;
+use CeibaAse\Domain\Entities\PlanPrice;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\Repositories\CustomPriceRepositoryInterface;
 
 final class PriceCalculator
 {

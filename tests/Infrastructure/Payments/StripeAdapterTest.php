@@ -1,11 +1,11 @@
 <?php
 
-namespace LemurAse\Tests\Infrastructure\Payments;
+namespace CeibaAse\Tests\Infrastructure\Payments;
 
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\Group;
-use LemurAse\Infrastructure\Payments\StripeAdapter;
-use LemurAse\Domain\Entities\Order;
+use CeibaAse\Infrastructure\Payments\StripeAdapter;
+use CeibaAse\Domain\Entities\Order;
 
 class StripeAdapterTest extends TestCase
 {

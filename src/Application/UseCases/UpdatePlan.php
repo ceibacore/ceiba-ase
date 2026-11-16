@@ -1,10 +1,10 @@
 <?php
 
-namespace LemurAse\Application\UseCases;
+namespace CeibaAse\Application\UseCases;
 
-use LemurAse\Domain\Entities\Plan;
-use LemurAse\Domain\Repositories\PlanRepositoryInterface;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Entities\Plan;
+use CeibaAse\Domain\Repositories\PlanRepositoryInterface;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 final class UpdatePlan
 {

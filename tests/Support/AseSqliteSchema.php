@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Support;
+namespace CeibaAse\Tests\Support;
 
 use CeibaDB;
-use LemurAse\Migration\AseMigrationRunner;
-use LemurAse\Migration\Dialect\SqliteDialect;
+use CeibaAse\Migration\AseMigrationRunner;
+use CeibaAse\Migration\Dialect\SqliteDialect;
 
 /**
  * In-memory SQLite database with the real ceiba-ase schema (every migration applied),
@@ -41,7 +41,7 @@ final class AseSqliteSchema
     public static function reset(): void
     {
         CeibaDB::resetInstances();
-        \LemurAse\AseManager::reset();
+        \CeibaAse\AseManager::reset();
         foreach (self::$previousEnv as $key => $value) {
             $value === false ? putenv($key) : putenv("{$key}={$value}");
         }

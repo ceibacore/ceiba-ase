@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Application\UseCases;
+namespace CeibaAse\Application\UseCases;
 
-use LemurAse\Domain\Entities\Gateway;
-use LemurAse\Domain\Repositories\GatewayRepositoryInterface;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\FormManagement\Infrastructure\GatewayFormRegistry;
+use CeibaAse\Domain\Entities\Gateway;
+use CeibaAse\Domain\Repositories\GatewayRepositoryInterface;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\FormManagement\Infrastructure\GatewayFormRegistry;
 
 /**
  * Create or update a gateway by provider slug.
@@ -40,7 +40,7 @@ final class UpsertGateway
         bool   $isActive = true,
         ?string $accountRef = null,
     ): Gateway {
-        $accountRef = \LemurAse\Domain\ValueObjects\AccountRef::normalize($accountRef);
+        $accountRef = \CeibaAse\Domain\ValueObjects\AccountRef::normalize($accountRef);
         if ($accountRef !== null && $provider === 'mock') {
             throw new \InvalidArgumentException('The mock gateway is reserved for the platform.');
         }

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments\Razorpay;
+namespace CeibaAse\Infrastructure\Payments\Razorpay;
 
-use LemurAse\Infrastructure\Http\RequestHeaders;
+use CeibaAse\Infrastructure\Http\RequestHeaders;
 
 /**
  * Razorpay signs webhooks with X-Razorpay-Signature: HMAC-SHA256 of the exact raw body,

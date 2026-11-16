@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Integration\Payments;
+namespace CeibaAse\Tests\Integration\Payments;
 
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
-use LemurAse\AseManager;
-use LemurAse\Infrastructure\Customers\CustomerContacts;
-use LemurAse\Infrastructure\Events\AseEventDispatcher;
-use LemurAse\Infrastructure\Http\HttpClientFactory;
-use LemurAse\Tests\Support\AseSqliteSchema;
-use LemurAse\WebhookManagement\Domain\PaymentVerificationException;
+use CeibaAse\AseManager;
+use CeibaAse\Infrastructure\Customers\CustomerContacts;
+use CeibaAse\Infrastructure\Events\AseEventDispatcher;
+use CeibaAse\Infrastructure\Http\HttpClientFactory;
+use CeibaAse\Tests\Support\AseSqliteSchema;
+use CeibaAse\WebhookManagement\Domain\PaymentVerificationException;
 use PDO;
 use PHPUnit\Framework\TestCase;
 

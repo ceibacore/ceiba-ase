@@ -1,10 +1,10 @@
 <?php
 
-namespace LemurAse\Application\UseCases;
+namespace CeibaAse\Application\UseCases;
 
-use LemurAse\Domain\Entities\Plan;
-use LemurAse\Domain\Repositories\PlanRepositoryInterface;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Entities\Plan;
+use CeibaAse\Domain\Repositories\PlanRepositoryInterface;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 final class CreatePlan
 {
@@ -41,7 +41,7 @@ final class CreatePlan
             $description,
             $isActive,
             $metadata,
-            \LemurAse\Domain\ValueObjects\AccountRef::normalize($accountRef)
+            \CeibaAse\Domain\ValueObjects\AccountRef::normalize($accountRef)
         );
 
         $this->planRepo->save($plan);

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\WebhookManagement;
+namespace CeibaAse\Tests\Unit\WebhookManagement;
 
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
 use PHPUnit\Framework\TestCase;
 
 final class WebhookEventTest extends TestCase

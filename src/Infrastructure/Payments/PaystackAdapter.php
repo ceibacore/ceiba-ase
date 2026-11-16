@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments;
+namespace CeibaAse\Infrastructure\Payments;
 
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
-use LemurAse\Domain\ValueObjects\MinorUnits;
-use LemurAse\Infrastructure\Customers\CustomerContacts;
-use LemurAse\Infrastructure\Payments\Paystack\PaystackClient;
-use LemurAse\Infrastructure\Payments\Paystack\PaystackEvents;
-use LemurAse\Infrastructure\Payments\Paystack\PaystackSignature;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Domain\ValueObjects\MinorUnits;
+use CeibaAse\Infrastructure\Customers\CustomerContacts;
+use CeibaAse\Infrastructure\Payments\Paystack\PaystackClient;
+use CeibaAse\Infrastructure\Payments\Paystack\PaystackEvents;
+use CeibaAse\Infrastructure\Payments\Paystack\PaystackSignature;
 
 /**
  * Paystack (Nigeria, Ghana, South Africa, Kenya, Côte d'Ivoire, Egypt).
@@ -20,7 +20,7 @@ use LemurAse\Infrastructure\Payments\Paystack\PaystackSignature;
  * Webhooks: HMAC-SHA512 of the raw body with the secret key (x-paystack-signature).
  * Test or live mode follows the keys (sk_test_ / sk_live_).
  */
-final class PaystackAdapter implements PaymentGatewayInterface, \LemurAse\Domain\Gateways\OneTimePaymentGatewayInterface, \LemurAse\Domain\Gateways\CredentialProbeInterface
+final class PaystackAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     private readonly PaystackClient $api;
 
@@ -37,7 +37,7 @@ final class PaystackAdapter implements PaymentGatewayInterface, \LemurAse\Domain
     }
 
     /** Plan orders and ceiba-ase payments share the checkout: the id travels as the order reference. */
-    public function createPaymentSession(\LemurAse\Domain\Gateways\Chargeable $order, string $successUrl, string $cancelUrl): array
+    public function createPaymentSession(\CeibaAse\Domain\Gateways\Chargeable $order, string $successUrl, string $cancelUrl): array
     {
         $currency = strtoupper($order->amount()->currency()->toString());
         $contact = CustomerContacts::require($order->externalClientId(), 'Paystack');

@@ -2,12 +2,12 @@
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
-use LemurAse\Shared\LemurInstance;
+use CeibaAse\Shared\CeibaInstance;
 
 echo "Installing Agnostic Subscription Engine (ASE) tables...\n";
 
 try {
-    $db = LemurInstance::get();
+    $db = CeibaInstance::get();
     $prefix = $_ENV['DB_PREFIX'] ?? getenv('DB_PREFIX') ?: 'ase_';
     $sql = file_get_contents(__DIR__ . '/../Migrations/pure_sql/001_initial_schema.sql');
     

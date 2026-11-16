@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Payments;
+namespace CeibaAse\Tests\Unit\Payments;
 
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\ValueObjects\Currency;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Infrastructure\Http\HttpClientFactory;
-use LemurAse\Infrastructure\Http\WebhookUrls;
-use LemurAse\Infrastructure\Payments\AlipayAdapter;
-use LemurAse\WebhookManagement\Domain\WebhookSignatureException;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\AlipayWebhookAdapter;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\ValueObjects\Currency;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Infrastructure\Http\HttpClientFactory;
+use CeibaAse\Infrastructure\Http\WebhookUrls;
+use CeibaAse\Infrastructure\Payments\AlipayAdapter;
+use CeibaAse\WebhookManagement\Domain\WebhookSignatureException;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\AlipayWebhookAdapter;
 use PHPUnit\Framework\TestCase;
 
 /**

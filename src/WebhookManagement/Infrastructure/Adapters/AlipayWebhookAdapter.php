@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\WebhookManagement\Infrastructure\Adapters;
+namespace CeibaAse\WebhookManagement\Infrastructure\Adapters;
 
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
-use LemurAse\Infrastructure\Payments\Alipay\AlipaySignature;
-use LemurAse\Domain\ValueObjects\MinorUnits;
-use LemurAse\Infrastructure\Http\WebhookUrls;
-use LemurAse\WebhookManagement\Domain\WebhookSignatureException;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\Infrastructure\Payments\Alipay\AlipaySignature;
+use CeibaAse\Domain\ValueObjects\MinorUnits;
+use CeibaAse\Infrastructure\Http\WebhookUrls;
+use CeibaAse\WebhookManagement\Domain\WebhookSignatureException;
 
 /**
  * Alipay Global (Antom) webhook adapter.

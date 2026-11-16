@@ -2,27 +2,27 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Payments;
+namespace CeibaAse\Tests\Unit\Payments;
 
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\ValueObjects\Currency;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\FormManagement\Infrastructure\GatewayFormRegistry;
-use LemurAse\Infrastructure\Customers\CustomerContacts;
-use LemurAse\Infrastructure\Http\HttpClientFactory;
-use LemurAse\Infrastructure\Payments\GatewayAdapterRegistry;
-use LemurAse\Infrastructure\Payments\Paystack\PaystackSignature;
-use LemurAse\Infrastructure\Payments\PaystackAdapter;
-use LemurAse\Infrastructure\Payments\Razorpay\RazorpaySignature;
-use LemurAse\Infrastructure\Payments\RazorpayAdapter;
-use LemurAse\WebhookManagement\Domain\WebhookSignatureException;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\PaystackWebhookAdapter;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\RazorpayWebhookAdapter;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\ValueObjects\Currency;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\FormManagement\Infrastructure\GatewayFormRegistry;
+use CeibaAse\Infrastructure\Customers\CustomerContacts;
+use CeibaAse\Infrastructure\Http\HttpClientFactory;
+use CeibaAse\Infrastructure\Payments\GatewayAdapterRegistry;
+use CeibaAse\Infrastructure\Payments\Paystack\PaystackSignature;
+use CeibaAse\Infrastructure\Payments\PaystackAdapter;
+use CeibaAse\Infrastructure\Payments\Razorpay\RazorpaySignature;
+use CeibaAse\Infrastructure\Payments\RazorpayAdapter;
+use CeibaAse\WebhookManagement\Domain\WebhookSignatureException;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\PaystackWebhookAdapter;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\RazorpayWebhookAdapter;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 
@@ -186,7 +186,7 @@ final class PaystackRazorpayTest extends TestCase
 
     // ── Paystack webhooks ────────────────────────────────────────────────────
 
-    private function paystackWebhook(array $event): \LemurAse\WebhookManagement\Domain\WebhookEvent
+    private function paystackWebhook(array $event): \CeibaAse\WebhookManagement\Domain\WebhookEvent
     {
         $raw = json_encode($event);
         return (new PaystackWebhookAdapter())->parse($raw,
@@ -286,7 +286,7 @@ final class PaystackRazorpayTest extends TestCase
         $this->assertSame(['notes' => ['order_id' => 'order-uuid', 'reason' => 'duplicate']], $this->sentBody(2), 'Full refund omits the amount');
     }
 
-    private function razorpayWebhook(array $event, string $eventId = 'evt_abc'): \LemurAse\WebhookManagement\Domain\WebhookEvent
+    private function razorpayWebhook(array $event, string $eventId = 'evt_abc'): \CeibaAse\WebhookManagement\Domain\WebhookEvent
     {
         $raw = json_encode($event);
         return (new RazorpayWebhookAdapter())->parse($raw, [

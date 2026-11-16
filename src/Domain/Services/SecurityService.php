@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Domain\Services;
+namespace CeibaAse\Domain\Services;
 
-use LemurAse\Shared\Infrastructure\EnvironmentGuard;
+use CeibaAse\Shared\Infrastructure\EnvironmentGuard;
 
 final class SecurityService
 {

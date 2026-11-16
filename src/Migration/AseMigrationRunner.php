@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Migration;
+namespace CeibaAse\Migration;
 
-use LemurAse\Migration\Dialect\AseDialectInterface;
-use LemurAse\Migration\Dialect\MySQLDialect;
+use CeibaAse\Migration\Dialect\AseDialectInterface;
+use CeibaAse\Migration\Dialect\MySQLDialect;
 
 /**
  * Orchestrates discovery, execution, rollback, and status of ASE migrations.
@@ -322,10 +322,10 @@ final class AseMigrationRunner
         $class = $meta['class'];
         if (!class_exists($class)) {
             // Try without namespace (migrations/php files may declare global namespace)
-            if (!class_exists('LemurAse\\Migrations\\' . $class)) {
+            if (!class_exists('CeibaAse\\Migrations\\' . $class)) {
                 throw new \RuntimeException("Migration class '{$class}' not found in {$meta['file']}");
             }
-            $class = 'LemurAse\\Migrations\\' . $class;
+            $class = 'CeibaAse\\Migrations\\' . $class;
         }
 
         $builder = new AseSchemaBuilder($this->pdo, $this->prefix, $this->dryRun, $this->dialect);

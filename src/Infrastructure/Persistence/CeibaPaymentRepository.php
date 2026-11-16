@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Persistence;
+namespace CeibaAse\Infrastructure\Persistence;
 
-use LemurAse\Domain\Entities\Payment;
-use LemurAse\Domain\Repositories\PaymentRepositoryInterface;
-use LemurAse\Domain\ValueObjects\Currency;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\MinorUnits;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\Domain\Entities\Payment;
+use CeibaAse\Domain\Repositories\PaymentRepositoryInterface;
+use CeibaAse\Domain\ValueObjects\Currency;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\MinorUnits;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
 
 final class CeibaPaymentRepository implements PaymentRepositoryInterface
 {
