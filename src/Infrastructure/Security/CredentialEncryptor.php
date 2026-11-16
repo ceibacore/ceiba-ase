@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Security;
+namespace CeibaAse\Infrastructure\Security;
 
 /**
  * AES-256-GCM credential encryptor.

@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments;
+namespace CeibaAse\Infrastructure\Payments;
 
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
-use LemurAse\Domain\ValueObjects\MinorUnits;
-use LemurAse\Infrastructure\Customers\CustomerContacts;
-use LemurAse\Infrastructure\Payments\Razorpay\RazorpayClient;
-use LemurAse\Infrastructure\Payments\Razorpay\RazorpayEvents;
-use LemurAse\Infrastructure\Payments\Razorpay\RazorpaySignature;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Domain\ValueObjects\MinorUnits;
+use CeibaAse\Infrastructure\Customers\CustomerContacts;
+use CeibaAse\Infrastructure\Payments\Razorpay\RazorpayClient;
+use CeibaAse\Infrastructure\Payments\Razorpay\RazorpayEvents;
+use CeibaAse\Infrastructure\Payments\Razorpay\RazorpaySignature;
 
 /**
  * Razorpay (India; international cards).
@@ -20,7 +20,7 @@ use LemurAse\Infrastructure\Payments\Razorpay\RazorpaySignature;
  * Webhooks: HMAC-SHA256 of the raw body with the dashboard webhook secret
  * (X-Razorpay-Signature). Subscribe to payment_link.paid and refund.processed.
  */
-final class RazorpayAdapter implements PaymentGatewayInterface, \LemurAse\Domain\Gateways\OneTimePaymentGatewayInterface, \LemurAse\Domain\Gateways\CredentialProbeInterface
+final class RazorpayAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     private readonly RazorpayClient $api;
 
@@ -38,7 +38,7 @@ final class RazorpayAdapter implements PaymentGatewayInterface, \LemurAse\Domain
     }
 
     /** Plan orders and ceiba-ase payments share the checkout: the id travels as the order reference. */
-    public function createPaymentSession(\LemurAse\Domain\Gateways\Chargeable $order, string $successUrl, string $cancelUrl): array
+    public function createPaymentSession(\CeibaAse\Domain\Gateways\Chargeable $order, string $successUrl, string $cancelUrl): array
     {
         $currency = strtoupper($order->amount()->currency()->toString());
         $orderId = $order->id()->uuid();

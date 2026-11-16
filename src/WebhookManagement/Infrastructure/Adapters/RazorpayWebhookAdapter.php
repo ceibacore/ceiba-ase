@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\WebhookManagement\Infrastructure\Adapters;
+namespace CeibaAse\WebhookManagement\Infrastructure\Adapters;
 
-use LemurAse\Infrastructure\Payments\Razorpay\RazorpayEvents;
-use LemurAse\Infrastructure\Payments\Razorpay\RazorpaySignature;
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
-use LemurAse\WebhookManagement\Domain\WebhookSignatureException;
+use CeibaAse\Infrastructure\Payments\Razorpay\RazorpayEvents;
+use CeibaAse\Infrastructure\Payments\Razorpay\RazorpaySignature;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\WebhookManagement\Domain\WebhookSignatureException;
 
 /** Razorpay webhooks: verified over the raw body with the webhook secret, then normalized. Config: webhook_secret. */
 final class RazorpayWebhookAdapter implements WebhookAdapterInterface

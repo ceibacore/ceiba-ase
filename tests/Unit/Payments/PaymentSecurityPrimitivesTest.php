@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Payments;
+namespace CeibaAse\Tests\Unit\Payments;
 
-use LemurAse\Domain\ValueObjects\MinorUnits;
-use LemurAse\Infrastructure\Payments\Alipay\AlipaySignature;
-use LemurAse\Infrastructure\Payments\MercadoPago\MercadoPagoSignature;
-use LemurAse\Infrastructure\Payments\PayPal\PayPalWebhookGuard;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\StripeWebhookAdapter;
+use CeibaAse\Domain\ValueObjects\MinorUnits;
+use CeibaAse\Infrastructure\Payments\Alipay\AlipaySignature;
+use CeibaAse\Infrastructure\Payments\MercadoPago\MercadoPagoSignature;
+use CeibaAse\Infrastructure\Payments\PayPal\PayPalWebhookGuard;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\StripeWebhookAdapter;
 use PHPUnit\Framework\TestCase;
 
 final class PaymentSecurityPrimitivesTest extends TestCase

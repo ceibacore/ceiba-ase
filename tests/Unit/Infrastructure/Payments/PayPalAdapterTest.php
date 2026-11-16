@@ -1,14 +1,14 @@
 <?php
 
-namespace LemurAse\Tests\Unit\Infrastructure\Payments;
+namespace CeibaAse\Tests\Unit\Infrastructure\Payments;
 
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\Group;
-use LemurAse\Infrastructure\Payments\PayPalAdapter;
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Domain\ValueObjects\Currency;
+use CeibaAse\Infrastructure\Payments\PayPalAdapter;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\ValueObjects\Currency;
 
 class PayPalAdapterTest extends TestCase
 {

@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Integration\Payments;
+namespace CeibaAse\Tests\Integration\Payments;
 
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
-use LemurAse\AseManager;
-use LemurAse\Domain\ValueObjects\PaymentRequest;
-use LemurAse\Infrastructure\Customers\CustomerContacts;
-use LemurAse\Infrastructure\Events\AseEventDispatcher;
-use LemurAse\Infrastructure\Http\HttpClientFactory;
-use LemurAse\Infrastructure\Http\WebhookUrls;
-use LemurAse\Tests\Support\AseSqliteSchema;
-use LemurAse\WebhookManagement\Domain\PaymentVerificationException;
-use LemurAse\WebhookManagement\Domain\WebhookSignatureException;
+use CeibaAse\AseManager;
+use CeibaAse\Domain\ValueObjects\PaymentRequest;
+use CeibaAse\Infrastructure\Customers\CustomerContacts;
+use CeibaAse\Infrastructure\Events\AseEventDispatcher;
+use CeibaAse\Infrastructure\Http\HttpClientFactory;
+use CeibaAse\Infrastructure\Http\WebhookUrls;
+use CeibaAse\Tests\Support\AseSqliteSchema;
+use CeibaAse\WebhookManagement\Domain\PaymentVerificationException;
+use CeibaAse\WebhookManagement\Domain\WebhookSignatureException;
 use PDO;
 use PHPUnit\Framework\TestCase;
 use Stripe\ApiRequestor;

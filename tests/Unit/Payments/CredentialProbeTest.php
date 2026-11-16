@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Payments;
+namespace CeibaAse\Tests\Unit\Payments;
 
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
-use LemurAse\AseManager;
-use LemurAse\Infrastructure\Http\HttpClientFactory;
+use CeibaAse\AseManager;
+use CeibaAse\Infrastructure\Http\HttpClientFactory;
 use PHPUnit\Framework\TestCase;
 use Stripe\ApiRequestor;
 use Stripe\HttpClient\ClientInterface;

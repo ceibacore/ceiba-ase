@@ -1,13 +1,13 @@
 <?php
 
-namespace LemurAse\Infrastructure\Persistence;
+namespace CeibaAse\Infrastructure\Persistence;
 
-use LemurAse\Domain\Entities\Invoice;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Domain\ValueObjects\Currency;
-use LemurAse\Domain\Repositories\InvoiceRepositoryInterface;
-use LemurAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\Domain\Entities\Invoice;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\ValueObjects\Currency;
+use CeibaAse\Domain\Repositories\InvoiceRepositoryInterface;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
 
 final class CeibaInvoiceRepository implements InvoiceRepositoryInterface
 {

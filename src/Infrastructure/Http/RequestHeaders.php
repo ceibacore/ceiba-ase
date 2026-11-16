@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Http;
+namespace CeibaAse\Infrastructure\Http;
 
 /**
  * Reads a request header from the array a host passes to ceiba-ase, whatever its shape:

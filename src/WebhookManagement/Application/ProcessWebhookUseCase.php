@@ -1,24 +1,24 @@
 <?php
 
-namespace LemurAse\WebhookManagement\Application;
+namespace CeibaAse\WebhookManagement\Application;
 
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\Entities\Subscription;
-use LemurAse\Domain\Entities\Invoice;
-use LemurAse\Domain\Repositories\OrderRepositoryInterface;
-use LemurAse\Domain\Repositories\SubscriptionRepositoryInterface;
-use LemurAse\Domain\Repositories\InvoiceRepositoryInterface;
-use LemurAse\Domain\Repositories\TransactionLogRepositoryInterface;
-use LemurAse\Domain\Repositories\PlanPriceRepositoryInterface;
-use LemurAse\Domain\Repositories\PlanRepositoryInterface;
-use LemurAse\Domain\Repositories\GatewayRepositoryInterface;
-use LemurAse\Domain\Services\BillingPeriodCalculator;
-use LemurAse\Shared\Infrastructure\LemurInstance;
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
-use LemurAse\WebhookManagement\Domain\PaymentVerificationException;
-use LemurAse\Domain\ValueObjects\MinorUnits;
-use LemurAse\Application\UseCases\ProcessRefund;
-use LemurAse\Infrastructure\Events\AseEventDispatcher;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Entities\Subscription;
+use CeibaAse\Domain\Entities\Invoice;
+use CeibaAse\Domain\Repositories\OrderRepositoryInterface;
+use CeibaAse\Domain\Repositories\SubscriptionRepositoryInterface;
+use CeibaAse\Domain\Repositories\InvoiceRepositoryInterface;
+use CeibaAse\Domain\Repositories\TransactionLogRepositoryInterface;
+use CeibaAse\Domain\Repositories\PlanPriceRepositoryInterface;
+use CeibaAse\Domain\Repositories\PlanRepositoryInterface;
+use CeibaAse\Domain\Repositories\GatewayRepositoryInterface;
+use CeibaAse\Domain\Services\BillingPeriodCalculator;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\WebhookManagement\Domain\PaymentVerificationException;
+use CeibaAse\Domain\ValueObjects\MinorUnits;
+use CeibaAse\Application\UseCases\ProcessRefund;
+use CeibaAse\Infrastructure\Events\AseEventDispatcher;
 
 final class ProcessWebhookUseCase
 {
@@ -46,7 +46,7 @@ final class ProcessWebhookUseCase
             return true; 
         }
 
-        $db = LemurInstance::get();
+        $db = CeibaInstance::get();
 
         // 2. Atomic Transaction
         return $db->transaction(function() use ($action, $data, $event) {

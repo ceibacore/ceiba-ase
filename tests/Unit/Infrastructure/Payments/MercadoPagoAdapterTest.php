@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Infrastructure\Payments;
+namespace CeibaAse\Tests\Unit\Infrastructure\Payments;
 
 use PHPUnit\Framework\TestCase;
-use LemurAse\Infrastructure\Payments\MercadoPagoAdapter;
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Domain\ValueObjects\Currency;
+use CeibaAse\Infrastructure\Payments\MercadoPagoAdapter;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\ValueObjects\Currency;
 
 class MercadoPagoAdapterTest extends TestCase
 {

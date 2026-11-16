@@ -1,10 +1,10 @@
 <?php
 
-namespace LemurAse\Tests\Domain\Services;
+namespace CeibaAse\Tests\Domain\Services;
 
 use PHPUnit\Framework\TestCase;
-use LemurAse\Domain\Services\SecurityService;
-use LemurAse\Shared\EnvironmentGuard;
+use CeibaAse\Domain\Services\SecurityService;
+use CeibaAse\Shared\EnvironmentGuard;
 
 class SecurityServiceTest extends TestCase
 {

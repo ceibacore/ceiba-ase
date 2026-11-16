@@ -1,6 +1,6 @@
 <?php
 
-namespace LemurAse\Domain\ValueObjects;
+namespace CeibaAse\Domain\ValueObjects;
 
 final class Currency
 {

@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\EventBus\Infrastructure;
+namespace CeibaAse\EventBus\Infrastructure;
 
-use LemurAse\Shared\Domain\Events\DomainEvent;
-use LemurAse\Shared\Domain\Events\EventDispatcherInterface;
+use CeibaAse\Shared\Domain\Events\DomainEvent;
+use CeibaAse\Shared\Domain\Events\EventDispatcherInterface;
 
 /**
  * SyncEventDispatcher — Pure PHP, zero-dependency dispatcher.
  *
  * Executes all registered listeners synchronously in the same process.
- * This is the default dispatcher bundled with lemur-ase and works with
+ * This is the default dispatcher bundled with ceiba-ase and works with
  * any PHP application (Laravel, Symfony, plain PHP, etc.).
  *
  * ┌────────────────────────────────────────────────────────────────────┐

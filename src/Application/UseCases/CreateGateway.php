@@ -1,10 +1,10 @@
 <?php
 
-namespace LemurAse\Application\UseCases;
+namespace CeibaAse\Application\UseCases;
 
-use LemurAse\Domain\Entities\Gateway;
-use LemurAse\Domain\Repositories\GatewayRepositoryInterface;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Entities\Gateway;
+use CeibaAse\Domain\Repositories\GatewayRepositoryInterface;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 final class CreateGateway
 {

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\FormManagement\Application;
+namespace CeibaAse\FormManagement\Application;
 
-use LemurAse\FormManagement\Domain\Events\GatewayFormConfiguredEvent;
-use LemurAse\FormManagement\UI\GatewayFormManager;
-use LemurAse\FormManagement\UI\GatewayFormException;
-use LemurAse\Shared\Domain\Events\EventDispatcherInterface;
+use CeibaAse\FormManagement\Domain\Events\GatewayFormConfiguredEvent;
+use CeibaAse\FormManagement\UI\GatewayFormManager;
+use CeibaAse\FormManagement\UI\GatewayFormException;
+use CeibaAse\Shared\Domain\Events\EventDispatcherInterface;
 
 /**
  * Application Use Case: Process a submitted gateway configuration form.

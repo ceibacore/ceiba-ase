@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Infrastructure\Payments;
+namespace CeibaAse\Tests\Unit\Infrastructure\Payments;
 
 use PHPUnit\Framework\TestCase;
-use LemurAse\Infrastructure\Payments\GatewayAdapterRegistry;
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
-use LemurAse\Infrastructure\Payments\StripeAdapter;
-use LemurAse\Infrastructure\Payments\PayPalAdapter;
-use LemurAse\Domain\Entities\Order;
+use CeibaAse\Infrastructure\Payments\GatewayAdapterRegistry;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Infrastructure\Payments\StripeAdapter;
+use CeibaAse\Infrastructure\Payments\PayPalAdapter;
+use CeibaAse\Domain\Entities\Order;
 
 class GatewayAdapterRegistryTest extends TestCase
 {
@@ -117,7 +117,7 @@ class GatewayAdapterRegistryTest extends TestCase
         ];
 
         $adapter = GatewayAdapterRegistry::make('mercadopago', $credentials);
-        $this->assertInstanceOf(\LemurAse\Infrastructure\Payments\MercadoPagoAdapter::class, $adapter);
+        $this->assertInstanceOf(\CeibaAse\Infrastructure\Payments\MercadoPagoAdapter::class, $adapter);
     }
 
     public function testMakeDefaultAlipayAdapter(): void
@@ -135,6 +135,6 @@ class GatewayAdapterRegistryTest extends TestCase
         ];
 
         $adapter = GatewayAdapterRegistry::make('alipay', $credentials);
-        $this->assertInstanceOf(\LemurAse\Infrastructure\Payments\AlipayAdapter::class, $adapter);
+        $this->assertInstanceOf(\CeibaAse\Infrastructure\Payments\AlipayAdapter::class, $adapter);
     }
 }

@@ -1,9 +1,9 @@
 <?php
 
-namespace LemurAse\Infrastructure\Persistence;
+namespace CeibaAse\Infrastructure\Persistence;
 
-use LemurAse\Domain\Repositories\TransactionLogRepositoryInterface;
-use LemurAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\Domain\Repositories\TransactionLogRepositoryInterface;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
 
 final class CeibaTransactionLogRepository implements TransactionLogRepositoryInterface
 {

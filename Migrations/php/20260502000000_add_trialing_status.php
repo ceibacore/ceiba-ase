@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Migrations;
+namespace CeibaAse\Migrations;
 
-use LemurAse\Migration\AseBaseMigration;
+use CeibaAse\Migration\AseBaseMigration;
 
 /**
  * Add support for trial period subscriptions by introducing the 'trialing' status.

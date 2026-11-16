@@ -1,8 +1,8 @@
 <?php
 
-namespace LemurAse\Domain\Gateways;
+namespace CeibaAse\Domain\Gateways;
 
-use LemurAse\Domain\Entities\Order;
+use CeibaAse\Domain\Entities\Order;
 
 interface PaymentGatewayInterface
 {

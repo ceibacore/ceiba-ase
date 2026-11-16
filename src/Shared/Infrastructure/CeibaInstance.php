@@ -1,6 +1,6 @@
 <?php
 
-namespace LemurAse\Shared\Infrastructure;
+namespace CeibaAse\Shared\Infrastructure;
 
 use CeibaDB;
 
@@ -40,8 +40,4 @@ class CeibaInstance
     {
         return EnvironmentGuard::get($key, $default);
     }
-}
-
-if (!class_exists('\LemurAse\Shared\Infrastructure\LemurInstance', false)) {
-    class_alias('\LemurAse\Shared\Infrastructure\CeibaInstance', '\LemurAse\Shared\Infrastructure\LemurInstance');
 }

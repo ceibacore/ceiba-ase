@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Migrations;
+namespace CeibaAse\Migrations;
 
-use LemurAse\Migration\AseBaseMigration;
-use LemurAse\Migration\AseColumnBlueprint;
+use CeibaAse\Migration\AseBaseMigration;
+use CeibaAse\Migration\AseColumnBlueprint;
 
 /**
- * Initial schema for lemur-ase.
+ * Initial schema for ceiba-ase.
  * Converted from migrations/pure_sql/001_initial_schema.sql
  *
  * Note: ENUM columns from the original schema are replaced with VARCHAR(50)

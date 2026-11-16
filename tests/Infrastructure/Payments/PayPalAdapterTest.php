@@ -1,10 +1,10 @@
 <?php
 
-namespace LemurAse\Tests\Infrastructure\Payments;
+namespace CeibaAse\Tests\Infrastructure\Payments;
 
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\Group;
-use LemurAse\Infrastructure\Payments\PayPalAdapter;
+use CeibaAse\Infrastructure\Payments\PayPalAdapter;
 
 class PayPalAdapterTest extends TestCase
 {

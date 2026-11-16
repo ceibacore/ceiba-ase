@@ -1,6 +1,6 @@
 <?php
 
-namespace LemurAse\Infrastructure\Persistence;
+namespace CeibaAse\Infrastructure\Persistence;
 
 final class TableNames
 {

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Infrastructure\Events;
+namespace CeibaAse\Tests\Unit\Infrastructure\Events;
 
 use PHPUnit\Framework\TestCase;
-use LemurAse\Infrastructure\Events\AseEventDispatcher;
+use CeibaAse\Infrastructure\Events\AseEventDispatcher;
 
 class AseEventDispatcherTest extends TestCase
 {

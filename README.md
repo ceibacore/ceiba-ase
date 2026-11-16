@@ -356,8 +356,8 @@ ceiba-ase/
 │       ├── 01_admin_api_and_gateway_credentials.md
 │       └── 02_billing_logic_and_security.md
 │
-├── lemurdb/
-│   ├── lemurdb.php                ← Embedded PDO query builder
+├── ceibadb/
+│   ├── ceibadb.php                ← Embedded PDO query builder
 │   ├── README.md
 │   └── tests/
 │       └── CeibaDBNewFeaturesTest.php
@@ -1013,8 +1013,8 @@ php bin/ase-migrate status
 ## One-time payments (1.5)
 
 ```php
-use LemurAse\AseManager;
-use LemurAse\Domain\ValueObjects\{AccountRef, PaymentRequest};
+use CeibaAse\AseManager;
+use CeibaAse\Domain\ValueObjects\{AccountRef, PaymentRequest};
 
 // An academy stores its own provider credentials.
 AseManager::upsertGateway('paystack', $credentials, true, AccountRef::tenant($tenantId));

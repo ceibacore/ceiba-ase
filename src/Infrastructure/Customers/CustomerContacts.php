@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Customers;
+namespace CeibaAse\Infrastructure\Customers;
 
 /**
  * Contact details of the customer behind an order (external_client_id), supplied by the

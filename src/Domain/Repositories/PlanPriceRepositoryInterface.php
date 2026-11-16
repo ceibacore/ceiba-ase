@@ -1,9 +1,9 @@
 <?php
 
-namespace LemurAse\Domain\Repositories;
+namespace CeibaAse\Domain\Repositories;
 
-use LemurAse\Domain\Entities\PlanPrice;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Entities\PlanPrice;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 interface PlanPriceRepositoryInterface
 {

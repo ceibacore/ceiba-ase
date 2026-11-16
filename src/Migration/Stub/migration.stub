@@ -1,9 +1,9 @@
 <?php
 
-namespace LemurAse\Migrations;
+namespace CeibaAse\Migrations;
 
-use LemurAse\Migration\AseBaseMigration;
-use LemurAse\Migration\AseSchemaBuilder;
+use CeibaAse\Migration\AseBaseMigration;
+use CeibaAse\Migration\AseSchemaBuilder;
 
 class Migration_{{VERSION}}_{{CLASSNAME}} extends AseBaseMigration
 {

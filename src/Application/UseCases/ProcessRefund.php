@@ -1,14 +1,14 @@
 <?php
 
-namespace LemurAse\Application\UseCases;
+namespace CeibaAse\Application\UseCases;
 
-use LemurAse\Domain\Repositories\OrderRepositoryInterface;
-use LemurAse\Domain\Repositories\SubscriptionRepositoryInterface;
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
-use LemurAse\Domain\Entities\Subscription;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Shared\Infrastructure\LemurInstance;
-use LemurAse\Infrastructure\Persistence\TableNames;
+use CeibaAse\Domain\Repositories\OrderRepositoryInterface;
+use CeibaAse\Domain\Repositories\SubscriptionRepositoryInterface;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Domain\Entities\Subscription;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\Infrastructure\Persistence\TableNames;
 
 /**
  * Processes refunds initiated by webhook events (e.g., charge.refunded from Stripe).
@@ -114,7 +114,7 @@ final class ProcessRefund
             return false;
         }
 
-        $db = LemurInstance::get();
+        $db = CeibaInstance::get();
         $exists = $db->query(TableNames::TRANSACTIONS_LOG)
             ->where(['external_transaction_id' => $externalRefundId, 'type' => 'refund'])
             ->exists();
@@ -137,7 +137,7 @@ final class ProcessRefund
      */
     private function logRefundTransaction(array $webhookData): void
     {
-        $db = LemurInstance::get();
+        $db = CeibaInstance::get();
 
         $db->query(TableNames::TRANSACTIONS_LOG)
             ->insert([

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\WebhookManagement\Domain;
+namespace CeibaAse\WebhookManagement\Domain;
 
 /**
  * A provider event is authentic but must not be applied (wrong amount or currency,

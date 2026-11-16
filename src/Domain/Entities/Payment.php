@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Domain\Entities;
+namespace CeibaAse\Domain\Entities;
 
-use LemurAse\Domain\Gateways\Chargeable;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\MinorUnits;
-use LemurAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\Gateways\Chargeable;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\MinorUnits;
+use CeibaAse\Domain\ValueObjects\Money;
 
 /**
  * A one-time payment requested by a host application (context + reference), charged

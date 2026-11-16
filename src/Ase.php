@@ -1,6 +1,6 @@
 <?php
 
-namespace LemurAse;
+namespace CeibaAse;
 
 /**
  * Public entry point for the Agnostic Subscription Engine.
@@ -9,7 +9,7 @@ namespace LemurAse;
  * without relying on framework-specific bootstrapping.
  *
  * Usage:
- *   \LemurAse\Ase::boot([
+ *   \CeibaAse\Ase::boot([
  *       'DB_HOST'   => '127.0.0.1',
  *       'DB_PORT'   => '3306',
  *       'DB_DATABASE'   => 'my_database',

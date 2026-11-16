@@ -1,9 +1,9 @@
 <?php
 
-namespace LemurAse\Domain\Repositories;
+namespace CeibaAse\Domain\Repositories;
 
-use LemurAse\Domain\Entities\Invoice;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Entities\Invoice;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 interface InvoiceRepositoryInterface
 {

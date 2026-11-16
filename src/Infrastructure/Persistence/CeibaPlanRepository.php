@@ -1,11 +1,11 @@
 <?php
 
-namespace LemurAse\Infrastructure\Persistence;
+namespace CeibaAse\Infrastructure\Persistence;
 
-use LemurAse\Domain\Entities\Plan;
-use LemurAse\Domain\Repositories\PlanRepositoryInterface;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\Domain\Entities\Plan;
+use CeibaAse\Domain\Repositories\PlanRepositoryInterface;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
 
 final class CeibaPlanRepository implements PlanRepositoryInterface
 {

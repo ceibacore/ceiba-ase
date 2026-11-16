@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Domain\Gateways;
+namespace CeibaAse\Domain\Gateways;
 
 /**
  * Gateways that can check their credentials with a harmless call to the provider

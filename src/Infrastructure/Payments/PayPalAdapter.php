@@ -1,9 +1,9 @@
 <?php
 
-namespace LemurAse\Infrastructure\Payments;
+namespace CeibaAse\Infrastructure\Payments;
 
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
-use LemurAse\Domain\Entities\Order;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Domain\Entities\Order;
 
 /**
  * PayPal payment gateway adapter.
@@ -13,7 +13,7 @@ use LemurAse\Domain\Entities\Order;
  *
  * SECURITY: Webhook signature verification must use PayPal's certificate-based verification.
  */
-final class PayPalAdapter implements PaymentGatewayInterface, \LemurAse\Domain\Gateways\OneTimePaymentGatewayInterface, \LemurAse\Domain\Gateways\CredentialProbeInterface
+final class PayPalAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     public function __construct(
         private readonly string $clientId,
@@ -23,14 +23,14 @@ final class PayPalAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
     ) {
     }
 
-    private function orders(): \LemurAse\Infrastructure\Payments\PayPal\PayPalOrders
+    private function orders(): \CeibaAse\Infrastructure\Payments\PayPal\PayPalOrders
     {
-        return new \LemurAse\Infrastructure\Payments\PayPal\PayPalOrders($this->clientId, $this->clientSecret, $this->sandbox);
+        return new \CeibaAse\Infrastructure\Payments\PayPal\PayPalOrders($this->clientId, $this->clientSecret, $this->sandbox);
     }
 
     private function getAccessToken(): string
     {
-        $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create([
+        $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create([
             'base_uri' => $this->sandbox ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com',
         ]);
         $response = $client->post('/v1/oauth2/token', [
@@ -54,10 +54,10 @@ final class PayPalAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
     }
 
     /** Plan orders and ceiba-ase payments share the checkout: the id travels as the order reference. */
-    public function createPaymentSession(\LemurAse\Domain\Gateways\Chargeable $order, string $successUrl, string $cancelUrl): array
+    public function createPaymentSession(\CeibaAse\Domain\Gateways\Chargeable $order, string $successUrl, string $cancelUrl): array
     {
         $token = $this->getAccessToken();
-        $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create([
+        $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create([
             'base_uri' => $this->sandbox ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com',
         ]);
 
@@ -75,7 +75,7 @@ final class PayPalAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
                         'description' => mb_substr($order->description(), 0, 127),
                         'amount' => [
                             'currency_code' => strtoupper($order->amount()->currency()->toString()),
-                            'value' => \LemurAse\Domain\ValueObjects\MinorUnits::format($order->amount()->amount(), $order->amount()->currency()->toString())
+                            'value' => \CeibaAse\Domain\ValueObjects\MinorUnits::format($order->amount()->amount(), $order->amount()->currency()->toString())
                         ]
                     ]
                 ],
@@ -141,7 +141,7 @@ final class PayPalAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
         }
 
         try {
-            \LemurAse\Infrastructure\Payments\PayPal\PayPalWebhookGuard::assertPlausible(
+            \CeibaAse\Infrastructure\Payments\PayPal\PayPalWebhookGuard::assertPlausible(
                 (string) $transmissionId, (string) $transmissionTime, (string) $certUrl, (string) $authAlgo, $this->sandbox
             );
         } catch (\InvalidArgumentException $e) {
@@ -151,7 +151,7 @@ final class PayPalAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
 
         try {
             $token = $this->getAccessToken();
-            $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create([
+            $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create([
                 'base_uri' => $this->sandbox ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com',
             ]);
 
@@ -239,7 +239,7 @@ final class PayPalAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
     {
         try {
             $token = $this->getAccessToken();
-            $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create([
+            $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create([
                 'base_uri' => $this->sandbox ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com',
             ]);
 
@@ -253,7 +253,7 @@ final class PayPalAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
                 ],
                 'json' => [
                     'amount' => [
-                        'value' => \LemurAse\Domain\ValueObjects\MinorUnits::format($amount, $currency),
+                        'value' => \CeibaAse\Domain\ValueObjects\MinorUnits::format($amount, $currency),
                         'currency_code' => $currency
                     ],
                     'note_to_payer' => $reason
@@ -281,7 +281,7 @@ final class PayPalAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
     {
         try {
             $token = $this->getAccessToken();
-            $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create([
+            $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create([
                 'base_uri' => $this->sandbox ? 'https://api-m.sandbox.paypal.com' : 'https://api-m.paypal.com',
             ]);
 

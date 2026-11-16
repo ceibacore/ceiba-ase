@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments;
+namespace CeibaAse\Infrastructure\Payments;
 
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
-use LemurAse\Domain\Entities\Order;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Domain\Entities\Order;
 
 /**
  * Alipay Global (Antom) payment gateway adapter.
@@ -17,7 +17,7 @@ use LemurAse\Domain\Entities\Order;
  *
  * Supported regions: China, Hong Kong, and international Alipay+ partners.
  */
-final class AlipayAdapter implements PaymentGatewayInterface, \LemurAse\Domain\Gateways\OneTimePaymentGatewayInterface, \LemurAse\Domain\Gateways\CredentialProbeInterface
+final class AlipayAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     private const BASE_URL = 'https://open-sea-global.alipay.com';
 
@@ -59,16 +59,16 @@ final class AlipayAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
     }
 
     /** Plan orders and ceiba-ase payments share the checkout: the id travels as the order reference. */
-    public function createPaymentSession(\LemurAse\Domain\Gateways\Chargeable $order, string $successUrl, string $cancelUrl): array
+    public function createPaymentSession(\CeibaAse\Domain\Gateways\Chargeable $order, string $successUrl, string $cancelUrl): array
     {
         $path = '/ams/api/v1/payments/pay';
         $requestTime = (new \DateTimeImmutable('now', new \DateTimeZone('UTC')))->format('Y-m-d\TH:i:sP');
         $orderUuid = $order->id()->uuid();
         $currency = strtoupper($order->amount()->currency()->toString());
-        $amountCents = (string) \LemurAse\Domain\ValueObjects\MinorUnits::toMinor($order->amount()->amount(), $currency);
+        $amountCents = (string) \CeibaAse\Domain\ValueObjects\MinorUnits::toMinor($order->amount()->amount(), $currency);
         // Antom posts the payment result to this URL and signs its path: it must be the
         // host's webhook endpoint (it used to be the success page, so no webhook arrived).
-        $notifyUrl = \LemurAse\Infrastructure\Http\WebhookUrls::for('alipay', $order->context(), $order->accountRef())
+        $notifyUrl = \CeibaAse\Infrastructure\Http\WebhookUrls::for('alipay', $order->context(), $order->accountRef())
             ?? throw new \RuntimeException('Alipay: no webhook URL. Register WebhookUrls::resolveUsing() in the host application.');
 
         $requestData = [
@@ -96,7 +96,7 @@ final class AlipayAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
         $jsonBody = json_encode($requestData, JSON_UNESCAPED_SLASHES);
         $signature = $this->signRequest('POST', $path, $jsonBody, $requestTime);
 
-        $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
+        $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
 
         try {
             $response = $client->post($path, [
@@ -134,7 +134,7 @@ final class AlipayAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
         $rawBody = $headers['X-RAW-BODY'] ?? json_encode($payload, JSON_UNESCAPED_SLASHES);
         try {
             Alipay\AlipaySignature::verify((string) $rawBody, $headers, $this->alipayPublicKey, $this->clientId,
-                \LemurAse\Infrastructure\Http\WebhookUrls::pathFor('alipay') ?? Alipay\AlipaySignature::DEFAULT_NOTIFY_PATH);
+                \CeibaAse\Infrastructure\Http\WebhookUrls::pathFor('alipay') ?? Alipay\AlipaySignature::DEFAULT_NOTIFY_PATH);
             return true;
         } catch (\InvalidArgumentException $e) {
             error_log('Alipay: ' . $e->getMessage());
@@ -159,7 +159,7 @@ final class AlipayAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
 
         $paymentAmount = $payload['paymentAmount']['value'] ?? $payload['refundAmount']['value'] ?? 0;
         $currency = strtoupper($payload['paymentAmount']['currency'] ?? $payload['refundAmount']['currency'] ?? 'USD');
-        $amount = \LemurAse\Domain\ValueObjects\MinorUnits::fromMinor($paymentAmount, $currency);
+        $amount = \CeibaAse\Domain\ValueObjects\MinorUnits::fromMinor($paymentAmount, $currency);
 
         return [
             'action'                   => $action,
@@ -196,7 +196,7 @@ final class AlipayAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
             'paymentId'       => $externalTransactionId,
             'refundRequestId' => $refundRequestId,
             'refundAmount'    => [
-                'value'    => (string) \LemurAse\Domain\ValueObjects\MinorUnits::toMinor($amount, $currency),
+                'value'    => (string) \CeibaAse\Domain\ValueObjects\MinorUnits::toMinor($amount, $currency),
                 'currency' => $currency,
             ],
             'refundReason' => $reason,
@@ -206,7 +206,7 @@ final class AlipayAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
         $signature = $this->signRequest('POST', $path, $jsonBody, $requestTime);
 
         try {
-            $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
+            $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
             $response = $client->post($path, [
                 'headers' => [
                     'Content-Type' => 'application/json',
@@ -252,7 +252,7 @@ final class AlipayAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
         $signature = $this->signRequest('POST', $path, $jsonBody, $requestTime);
 
         try {
-            $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
+            $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
             $response = $client->post($path, [
                 'headers' => [
                     'Content-Type' => 'application/json',
@@ -272,7 +272,7 @@ final class AlipayAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
                     'external_id'              => (string) ($data['paymentId'] ?? $externalId),
                     'external_subscription_id' => (string) ($data['paymentId'] ?? $externalId),
                     'external_transaction_id'  => (string) ($data['paymentId'] ?? $externalId),
-                    'amount'                   => \LemurAse\Domain\ValueObjects\MinorUnits::fromMinor($data['paymentAmount']['value'] ?? 0, (string) ($data['paymentAmount']['currency'] ?? 'USD')),
+                    'amount'                   => \CeibaAse\Domain\ValueObjects\MinorUnits::fromMinor($data['paymentAmount']['value'] ?? 0, (string) ($data['paymentAmount']['currency'] ?? 'USD')),
                     'currency'                 => strtoupper($data['paymentAmount']['currency'] ?? 'USD'),
                     'external_client_id'       => $data['paymentRequestId'] ?? null,
                     'internal_order_id'        => $data['paymentRequestId'] ?? null,

@@ -1,10 +1,10 @@
 <?php
 
-namespace LemurAse\Infrastructure\Payments;
+namespace CeibaAse\Infrastructure\Payments;
 
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
-use LemurAse\Domain\Entities\Order;
-use LemurAse\Domain\Entities\PlanPrice;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Domain\Entities\Order;
+use CeibaAse\Domain\Entities\PlanPrice;
 
 /**
  * Stripe payment gateway adapter.
@@ -15,7 +15,7 @@ use LemurAse\Domain\Entities\PlanPrice;
  * SECURITY: Webhook signature verification is CRITICAL. All webhook events must be validated
  * against the Stripe webhook secret before processing.
  */
-final class StripeAdapter implements PaymentGatewayInterface, \LemurAse\Domain\Gateways\OneTimePaymentGatewayInterface, \LemurAse\Domain\Gateways\CredentialProbeInterface
+final class StripeAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     public function __construct(
         private readonly string $publishableKey,
@@ -47,7 +47,7 @@ final class StripeAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
         $userId = $order->externalClientId();
         $stripeCustomerId = null;
         try {
-            $stripeCustomerId = \LemurAse\AseManager::getGatewayCustomerId($userId, 'stripe');
+            $stripeCustomerId = \CeibaAse\AseManager::getGatewayCustomerId($userId, 'stripe');
         } catch (\Throwable $e) {
             error_log('StripeAdapter: stored customer lookup failed: ' . $e->getMessage());
         }
@@ -62,7 +62,7 @@ final class StripeAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
                         (string) $userId,
                     );
                     try {
-                        \LemurAse\AseManager::saveGatewayCustomerId($userId, 'stripe', $stripeCustomerId);
+                        \CeibaAse\AseManager::saveGatewayCustomerId($userId, 'stripe', $stripeCustomerId);
                     } catch (\Throwable $e) {
                         // Not fatal for checkout, but a missing mapping causes duplicate customers: log it.
                         error_log('StripeAdapter: could not store Stripe customer mapping: ' . $e->getMessage());
@@ -81,12 +81,12 @@ final class StripeAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
             'product_data' => [
                 'name' => $productName,
             ],
-            'unit_amount' => \LemurAse\Domain\ValueObjects\MinorUnits::toMinor($order->amount()->amount(), $order->amount()->currency()->toString()),
+            'unit_amount' => \CeibaAse\Domain\ValueObjects\MinorUnits::toMinor($order->amount()->amount(), $order->amount()->currency()->toString()),
         ];
 
         try {
-            $planPriceRepo = new \LemurAse\Infrastructure\Persistence\CeibaPlanPriceRepository();
-            $planRepo      = new \LemurAse\Infrastructure\Persistence\CeibaPlanRepository();
+            $planPriceRepo = new \CeibaAse\Infrastructure\Persistence\CeibaPlanPriceRepository();
+            $planRepo      = new \CeibaAse\Infrastructure\Persistence\CeibaPlanRepository();
             $planPrice     = $planPriceRepo->findById($order->planPriceId());
             if ($planPrice) {
                 $plan = $planRepo->findById($planPrice->planId());
@@ -141,7 +141,7 @@ final class StripeAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
      * The payment id travels in the session and payment intent metadata (order_id), so
      * checkout and refund events can be matched to it.
      */
-    public function createPaymentSession(\LemurAse\Domain\Gateways\Chargeable $payment, string $successUrl, string $cancelUrl): array
+    public function createPaymentSession(\CeibaAse\Domain\Gateways\Chargeable $payment, string $successUrl, string $cancelUrl): array
     {
         \Stripe\Stripe::setApiKey($this->secretKey);
 
@@ -157,7 +157,7 @@ final class StripeAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
                 'price_data' => [
                     'currency' => strtolower($currency),
                     'product_data' => ['name' => mb_substr($payment->description(), 0, 250)],
-                    'unit_amount' => \LemurAse\Domain\ValueObjects\MinorUnits::toMinor($payment->amount()->amount(), $currency),
+                    'unit_amount' => \CeibaAse\Domain\ValueObjects\MinorUnits::toMinor($payment->amount()->amount(), $currency),
                 ],
                 'quantity' => 1,
             ]],
@@ -167,7 +167,7 @@ final class StripeAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
             'success_url' => $successUrl,
             'cancel_url' => $cancelUrl,
         ];
-        $contact = \LemurAse\Infrastructure\Customers\CustomerContacts::find($payment->externalClientId());
+        $contact = \CeibaAse\Infrastructure\Customers\CustomerContacts::find($payment->externalClientId());
         if ($contact !== null) {
             $params['customer_email'] = $contact['email'];
         }
@@ -255,7 +255,7 @@ final class StripeAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
             'external_subscription_id' => $data['subscription'] ?? $data['id'] ?? null,
             'external_transaction_id' => $payload['id'] ?? null,
             'internal_order_id' => $data['metadata']['order_id'] ?? $data['client_reference_id'] ?? null,
-            'amount' => \LemurAse\Domain\ValueObjects\MinorUnits::fromMinor($data['amount_total'] ?? $data['amount_paid'] ?? $data['amount'] ?? 0, (string) ($data['currency'] ?? 'USD')),
+            'amount' => \CeibaAse\Domain\ValueObjects\MinorUnits::fromMinor($data['amount_total'] ?? $data['amount_paid'] ?? $data['amount'] ?? 0, (string) ($data['currency'] ?? 'USD')),
             'currency' => strtoupper($data['currency'] ?? 'USD'),
             'status' => 'paid',
             'external_client_id' => $data['client_reference_id'] ?? $data['customer'] ?? null,
@@ -298,7 +298,7 @@ final class StripeAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
                 : \Stripe\Charge::retrieve($externalTransactionId);
             $refund = \Stripe\Refund::create([
                 ($isIntent ? 'payment_intent' : 'charge') => $externalTransactionId,
-                'amount' => \LemurAse\Domain\ValueObjects\MinorUnits::toMinor($amount, (string) $source->currency),
+                'amount' => \CeibaAse\Domain\ValueObjects\MinorUnits::toMinor($amount, (string) $source->currency),
                 'reason' => $reason === 'fraudulent' ? 'fraudulent' : 'requested_by_customer',
                 'metadata' => ['refund_reason' => $reason]
             ]);
@@ -331,7 +331,7 @@ final class StripeAdapter implements PaymentGatewayInterface, \LemurAse\Domain\G
                     'external_id' => $session->id,
                     'external_subscription_id' => $session->subscription ?? $session->id,
                     'external_transaction_id' => $session->payment_intent ?? $session->id,
-                    'amount' => \LemurAse\Domain\ValueObjects\MinorUnits::fromMinor($session->amount_total ?? 0, (string) $session->currency),
+                    'amount' => \CeibaAse\Domain\ValueObjects\MinorUnits::fromMinor($session->amount_total ?? 0, (string) $session->currency),
                     'currency' => strtoupper($session->currency),
                     'external_client_id' => $session->client_reference_id,
                     'internal_order_id' => $session->metadata->order_id ?? null,

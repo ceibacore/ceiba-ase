@@ -1,9 +1,9 @@
 <?php
 
-namespace LemurAse\Infrastructure\Persistence;
+namespace CeibaAse\Infrastructure\Persistence;
 
-use LemurAse\Shared\Infrastructure\LemurInstance;
-use LemurQuery;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
+use CeibaQuery;
 
 abstract class BaseRepository
 {
@@ -15,9 +15,9 @@ abstract class BaseRepository
     /**
      * Get a fresh query builder instance for the table.
      */
-    protected function query(): LemurQuery
+    protected function query(): CeibaQuery
     {
-        return LemurInstance::get()->query($this->getTableName());
+        return CeibaInstance::get()->query($this->getTableName());
     }
 
     /**

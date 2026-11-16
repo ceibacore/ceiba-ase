@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Http;
+namespace CeibaAse\Infrastructure\Http;
 
 /**
  * Public webhook URL of each provider, supplied by the host application:

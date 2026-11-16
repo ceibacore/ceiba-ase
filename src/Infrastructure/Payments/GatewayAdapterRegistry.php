@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments;
+namespace CeibaAse\Infrastructure\Payments;
 
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
 
 /**
  * Registry of payment gateway adapters.

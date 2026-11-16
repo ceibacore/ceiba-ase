@@ -1,8 +1,8 @@
 <?php
 
-namespace LemurAse\Domain\Services;
+namespace CeibaAse\Domain\Services;
 
-use LemurAse\Domain\Entities\PlanPrice;
+use CeibaAse\Domain\Entities\PlanPrice;
 
 /**
  * Calculates billing period end dates based on plan interval and count.

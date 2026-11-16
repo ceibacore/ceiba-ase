@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Migration\Dialect;
+namespace CeibaAse\Migration\Dialect;
 
-use LemurAse\Migration\AseColumnDef;
+use CeibaAse\Migration\AseColumnDef;
 
 /**
  * PostgreSQL dialect — scaffolded for future implementation.

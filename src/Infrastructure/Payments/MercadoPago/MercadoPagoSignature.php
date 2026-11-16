@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments\MercadoPago;
+namespace CeibaAse\Infrastructure\Payments\MercadoPago;
 
 /**
  * Verifies Mercado Pago webhook signatures (x-signature: ts=...,v1=HMAC-SHA256 of

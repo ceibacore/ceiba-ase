@@ -18,7 +18,7 @@ A continuación, se describen las interacciones principales con el componente a 
 ### 1. Generación del Token CSRF (Stateless)
 El formulario requiere un token CSRF seguro.
 ```php
-use LemurAse\UI\GatewayFormManager;
+use CeibaAse\UI\GatewayFormManager;
 
 // Genera un token basado en el ID de usuario y la acción
 $csrfToken = GatewayFormManager::generateCsrfToken($userId, 'gateway:stripe');
@@ -27,7 +27,7 @@ $csrfToken = GatewayFormManager::generateCsrfToken($userId, 'gateway:stripe');
 ### 2. Renderizado del Formulario
 Puedes inyectar esto directamente en tus vistas. Si `$existingCredentials` tiene contenido, el formulario ocultará/enmascarará campos sensibles como secretos.
 ```php
-use LemurAse\UI\GatewayFormManager;
+use CeibaAse\UI\GatewayFormManager;
 
 $html = GatewayFormManager::renderForm(
     provider: 'stripe',
@@ -41,8 +41,8 @@ echo $html;
 ### 3. Procesamiento de Submission
 Cuando llega un POST, el motor valida CSRF, expresiones regulares, y combina de forma segura con las credenciales existentes.
 ```php
-use LemurAse\UI\GatewayFormManager;
-use LemurAse\UI\GatewayFormException;
+use CeibaAse\UI\GatewayFormManager;
+use CeibaAse\UI\GatewayFormException;
 
 try {
     $result = GatewayFormManager::processSubmission(
@@ -63,7 +63,7 @@ try {
 ### 4. Persistencia (Upsert)
 Usa el caso de uso `UpsertGateway` para persistir la configuración.
 ```php
-use LemurAse\Application\UseCases\UpsertGateway;
+use CeibaAse\Application\UseCases\UpsertGateway;
 
 // Resuelto desde el contenedor de dependencias
 $upsertUseCase = new UpsertGateway($gatewayRepository);
@@ -90,9 +90,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use LemurAse\UI\GatewayFormManager;
-use LemurAse\UI\GatewayFormException;
-use LemurAse\AseManager;
+use CeibaAse\UI\GatewayFormManager;
+use CeibaAse\UI\GatewayFormException;
+use CeibaAse\AseManager;
 
 class GatewayController extends Controller
 {
@@ -202,7 +202,7 @@ La integración en la vista de Laravel se reduce simplemente a imprimir el HTML 
 
 ### Entorno (`.env` en Laravel)
 
-No olvides declarar las variables requeridas en el archivo `.env` de Laravel para que la capa de Infraestructura de `LemurAse` las detecte:
+No olvides declarar las variables requeridas en el archivo `.env` de Laravel para que la capa de Infraestructura de `CeibaAse` las detecte:
 
 ```env
 # Clave AES-256 de 32-bytes en Base64 para cifrar las credenciales de Stripe/PayPal

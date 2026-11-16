@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments;
+namespace CeibaAse\Infrastructure\Payments;
 
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
-use LemurAse\Domain\Entities\Order;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Domain\Entities\Order;
 
 /**
  * Mercado Pago payment gateway adapter.
@@ -16,7 +16,7 @@ use LemurAse\Domain\Entities\Order;
  *
  * Supported regions: Argentina, Brasil, México, Colombia, Chile, Uruguay, Perú.
  */
-final class MercadoPagoAdapter implements PaymentGatewayInterface, \LemurAse\Domain\Gateways\OneTimePaymentGatewayInterface, \LemurAse\Domain\Gateways\CredentialProbeInterface
+final class MercadoPagoAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     private const BASE_URL = 'https://api.mercadopago.com';
 
@@ -42,9 +42,9 @@ final class MercadoPagoAdapter implements PaymentGatewayInterface, \LemurAse\Dom
     }
 
     /** Plan orders and ceiba-ase payments share the checkout: the id travels as the order reference. */
-    public function createPaymentSession(\LemurAse\Domain\Gateways\Chargeable $order, string $successUrl, string $cancelUrl): array
+    public function createPaymentSession(\CeibaAse\Domain\Gateways\Chargeable $order, string $successUrl, string $cancelUrl): array
     {
-        $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
+        $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
 
         $response = $client->post('/checkout/preferences', [
             'headers' => [
@@ -121,7 +121,7 @@ final class MercadoPagoAdapter implements PaymentGatewayInterface, \LemurAse\Dom
 
         // Fetch full payment details from MP API
         try {
-            $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
+            $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
             if (!MercadoPago\MercadoPagoSignature::isSafeId((string) $dataId)) {
                 throw new \InvalidArgumentException('MercadoPago: invalid payment id');
             }
@@ -178,7 +178,7 @@ final class MercadoPagoAdapter implements PaymentGatewayInterface, \LemurAse\Dom
     public function refund(string $externalTransactionId, float $amount, string $reason): array
     {
         try {
-            $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
+            $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
 
             $options = [
                 'headers' => [
@@ -217,7 +217,7 @@ final class MercadoPagoAdapter implements PaymentGatewayInterface, \LemurAse\Dom
     public function verifyTransaction(string $externalId): array
     {
         try {
-            $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
+            $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
             if (!MercadoPago\MercadoPagoSignature::isSafeId((string) $externalId)) {
                 throw new \InvalidArgumentException('MercadoPago: invalid payment id');
             }
@@ -255,7 +255,7 @@ final class MercadoPagoAdapter implements PaymentGatewayInterface, \LemurAse\Dom
     public function cancelSubscription(string $externalId, bool $atPeriodEnd = true): array
     {
         try {
-            $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
+            $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
             $client->put("/preapproval/{$externalId}", [
                 'headers' => [
                     'Authorization' => 'Bearer ' . $this->accessToken,
@@ -276,7 +276,7 @@ final class MercadoPagoAdapter implements PaymentGatewayInterface, \LemurAse\Dom
     public function pauseSubscription(string $externalId): array
     {
         try {
-            $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
+            $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL]);
             $client->put("/preapproval/{$externalId}", [
                 'headers' => [
                     'Authorization' => 'Bearer ' . $this->accessToken,
@@ -295,7 +295,7 @@ final class MercadoPagoAdapter implements PaymentGatewayInterface, \LemurAse\Dom
     public function probeCredentials(): array
     {
         try {
-            $response = \LemurAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL, 'http_errors' => false])
+            $response = \CeibaAse\Infrastructure\Http\HttpClientFactory::create(['base_uri' => self::BASE_URL, 'http_errors' => false])
                 ->get('/users/me', ['headers' => ['Authorization' => 'Bearer ' . $this->accessToken]]);
             if ($response->getStatusCode() !== 200) {
                 return ['ok' => false, 'livemode' => null, 'message' => 'MercadoPago: token rechazado (HTTP ' . $response->getStatusCode() . ').'];

@@ -1,8 +1,8 @@
 <?php
 
-namespace LemurAse\Webhook;
+namespace CeibaAse\Webhook;
 
-use LemurAse\AseManager;
+use CeibaAse\AseManager;
 use Throwable;
 
 class WebhookRequestHandler

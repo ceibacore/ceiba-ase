@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Persistence;
+namespace CeibaAse\Infrastructure\Persistence;
 
-use LemurAse\Domain\Entities\Gateway;
-use LemurAse\Domain\Repositories\GatewayRepositoryInterface;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Infrastructure\Security\CredentialEncryptor;
-use LemurAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\Domain\Entities\Gateway;
+use CeibaAse\Domain\Repositories\GatewayRepositoryInterface;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Infrastructure\Security\CredentialEncryptor;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
 
 final class CeibaGatewayRepository implements GatewayRepositoryInterface
 {

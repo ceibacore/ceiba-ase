@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Migrations;
+namespace CeibaAse\Migrations;
 
-use LemurAse\Migration\AseBaseMigration;
+use CeibaAse\Migration\AseBaseMigration;
 
 /**
  * Plans belong to an account: NULL is the platform (plans sold to academy owners),

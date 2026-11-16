@@ -2,8 +2,8 @@
 
 namespace Tests\Unit\Domain\Entities;
 
-use LemurAse\Domain\Entities\Plan;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Entities\Plan;
+use CeibaAse\Domain\ValueObjects\EntityId;
 use PHPUnit\Framework\TestCase;
 
 final class PlanMetadataTest extends TestCase

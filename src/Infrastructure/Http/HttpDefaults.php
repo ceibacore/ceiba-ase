@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Http;
+namespace CeibaAse\Infrastructure\Http;
 
 /**
  * Defaults for outbound HTTP calls to payment providers. Guzzle waits forever

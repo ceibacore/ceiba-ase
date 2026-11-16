@@ -1,13 +1,13 @@
 <?php
 
-namespace LemurAse\Application\UseCases;
+namespace CeibaAse\Application\UseCases;
 
-use LemurAse\Domain\Entities\PlanPrice;
-use LemurAse\Domain\Repositories\PlanRepositoryInterface;
-use LemurAse\Domain\Repositories\PlanPriceRepositoryInterface;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\Money;
-use LemurAse\Domain\ValueObjects\Currency;
+use CeibaAse\Domain\Entities\PlanPrice;
+use CeibaAse\Domain\Repositories\PlanRepositoryInterface;
+use CeibaAse\Domain\Repositories\PlanPriceRepositoryInterface;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\Money;
+use CeibaAse\Domain\ValueObjects\Currency;
 
 final class CreatePlanPrice
 {

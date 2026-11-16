@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Migrations;
+namespace CeibaAse\Migrations;
 
-use LemurAse\Migration\AseBaseMigration;
-use LemurAse\Migration\AseColumnBlueprint;
+use CeibaAse\Migration\AseBaseMigration;
+use CeibaAse\Migration\AseColumnBlueprint;
 
 /**
  * One-time payments requested by a host application in a context (e.g. 'marketplace'),

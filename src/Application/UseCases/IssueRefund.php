@@ -1,12 +1,12 @@
 <?php
 
-namespace LemurAse\Application\UseCases;
+namespace CeibaAse\Application\UseCases;
 
-use LemurAse\Domain\Repositories\OrderRepositoryInterface;
-use LemurAse\Domain\Repositories\SubscriptionRepositoryInterface;
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
-use LemurAse\Domain\Entities\Subscription;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\Repositories\OrderRepositoryInterface;
+use CeibaAse\Domain\Repositories\SubscriptionRepositoryInterface;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Domain\Entities\Subscription;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 /**
  * Issues a refund for an order initiated by an admin or support agent.

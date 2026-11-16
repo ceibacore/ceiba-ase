@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Tests\Unit\Infrastructure\Payments;
+namespace CeibaAse\Tests\Unit\Infrastructure\Payments;
 
-use LemurAse\Infrastructure\Payments\StripeAdapter;
+use CeibaAse\Infrastructure\Payments\StripeAdapter;
 use PHPUnit\Framework\TestCase;
 use Stripe\ApiRequestor;
 use Stripe\HttpClient\ClientInterface;

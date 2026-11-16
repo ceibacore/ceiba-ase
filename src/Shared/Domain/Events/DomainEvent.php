@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Shared\Domain\Events;
+namespace CeibaAse\Shared\Domain\Events;
 
 interface DomainEvent
 {

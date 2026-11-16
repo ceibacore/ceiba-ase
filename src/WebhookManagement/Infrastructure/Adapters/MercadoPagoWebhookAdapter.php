@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\WebhookManagement\Infrastructure\Adapters;
+namespace CeibaAse\WebhookManagement\Infrastructure\Adapters;
 
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
-use LemurAse\Infrastructure\Payments\MercadoPago\MercadoPagoSignature;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\Infrastructure\Payments\MercadoPago\MercadoPagoSignature;
 
 /**
  * Mercado Pago webhook adapter.
@@ -52,7 +52,7 @@ final class MercadoPagoWebhookAdapter implements WebhookAdapterInterface
             ?? throw new \Exception('Missing access_token in config');
 
         try {
-            $client = \LemurAse\Infrastructure\Http\HttpClientFactory::create([
+            $client = \CeibaAse\Infrastructure\Http\HttpClientFactory::create([
                 'base_uri' => 'https://api.mercadopago.com',
             ]);
             $response = $client->get("/v1/payments/{$dataId}", [

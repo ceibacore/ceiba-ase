@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments\PayPal;
+namespace CeibaAse\Infrastructure\Payments\PayPal;
 
 /**
  * Local checks on PayPal webhook transmission headers, run before any network

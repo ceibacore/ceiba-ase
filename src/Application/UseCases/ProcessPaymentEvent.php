@@ -2,17 +2,17 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Application\UseCases;
+namespace CeibaAse\Application\UseCases;
 
-use LemurAse\Domain\Entities\Payment;
-use LemurAse\Domain\Repositories\PaymentRepositoryInterface;
-use LemurAse\Domain\Repositories\TransactionLogRepositoryInterface;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Domain\ValueObjects\MinorUnits;
-use LemurAse\Infrastructure\Events\AseEventDispatcher;
-use LemurAse\Shared\Infrastructure\CeibaInstance;
-use LemurAse\WebhookManagement\Domain\PaymentVerificationException;
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\Domain\Entities\Payment;
+use CeibaAse\Domain\Repositories\PaymentRepositoryInterface;
+use CeibaAse\Domain\Repositories\TransactionLogRepositoryInterface;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\MinorUnits;
+use CeibaAse\Infrastructure\Events\AseEventDispatcher;
+use CeibaAse\Shared\Infrastructure\CeibaInstance;
+use CeibaAse\WebhookManagement\Domain\PaymentVerificationException;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
 
 /**
  * Applies a verified provider event to a one-time payment and records the outcome in

@@ -1,9 +1,9 @@
 <?php
 
-namespace LemurAse\Tests\Domain\ValueObjects;
+namespace CeibaAse\Tests\Domain\ValueObjects;
 
 use PHPUnit\Framework\TestCase;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 class EntityIdTest extends TestCase
 {

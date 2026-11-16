@@ -1,29 +1,29 @@
 <?php
 
-namespace LemurAse;
+namespace CeibaAse;
 
-use LemurAse\Application\UseCases\CreateOrder;
-use LemurAse\Application\UseCases\ExpireStaleOrders;
-use LemurAse\Application\UseCases\PriceCalculator;
-use LemurAse\Application\UseCases\CreatePlan;
-use LemurAse\Application\UseCases\UpdatePlan;
-use LemurAse\Application\UseCases\CreatePlanPrice;
-use LemurAse\Application\UseCases\CreateGateway;
-use LemurAse\Application\UseCases\UpsertGateway;
-use LemurAse\Domain\Services\SecurityService;
-use LemurAse\Shared\Infrastructure\EnvironmentGuard;
-use LemurAse\Infrastructure\Persistence\CeibaOrderRepository;
-use LemurAse\Infrastructure\Persistence\CeibaPlanPriceRepository;
-use LemurAse\Infrastructure\Persistence\CeibaCustomPriceRepository;
-use LemurAse\Infrastructure\Persistence\CeibaSubscriptionRepository;
-use LemurAse\Infrastructure\Persistence\CeibaInvoiceRepository;
-use LemurAse\Infrastructure\Persistence\CeibaTransactionLogRepository;
-use LemurAse\Infrastructure\Persistence\CeibaPlanRepository;
-use LemurAse\Infrastructure\Persistence\CeibaGatewayRepository;
-use LemurAse\Infrastructure\Payments\GatewayAdapterRegistry;
-use LemurAse\Infrastructure\Events\AseEventDispatcher;
-use LemurAse\Domain\Gateways\PaymentGatewayInterface;
-use LemurAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Application\UseCases\CreateOrder;
+use CeibaAse\Application\UseCases\ExpireStaleOrders;
+use CeibaAse\Application\UseCases\PriceCalculator;
+use CeibaAse\Application\UseCases\CreatePlan;
+use CeibaAse\Application\UseCases\UpdatePlan;
+use CeibaAse\Application\UseCases\CreatePlanPrice;
+use CeibaAse\Application\UseCases\CreateGateway;
+use CeibaAse\Application\UseCases\UpsertGateway;
+use CeibaAse\Domain\Services\SecurityService;
+use CeibaAse\Shared\Infrastructure\EnvironmentGuard;
+use CeibaAse\Infrastructure\Persistence\CeibaOrderRepository;
+use CeibaAse\Infrastructure\Persistence\CeibaPlanPriceRepository;
+use CeibaAse\Infrastructure\Persistence\CeibaCustomPriceRepository;
+use CeibaAse\Infrastructure\Persistence\CeibaSubscriptionRepository;
+use CeibaAse\Infrastructure\Persistence\CeibaInvoiceRepository;
+use CeibaAse\Infrastructure\Persistence\CeibaTransactionLogRepository;
+use CeibaAse\Infrastructure\Persistence\CeibaPlanRepository;
+use CeibaAse\Infrastructure\Persistence\CeibaGatewayRepository;
+use CeibaAse\Infrastructure\Payments\GatewayAdapterRegistry;
+use CeibaAse\Infrastructure\Events\AseEventDispatcher;
+use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
+use CeibaAse\Domain\ValueObjects\EntityId;
 
 /**
  * Agnostic Subscription Engine — main facade.
@@ -61,7 +61,7 @@ final class AseManager
     public CeibaTransactionLogRepository $logRepo;
     public CeibaPlanRepository $planRepo;
     public CeibaGatewayRepository $gatewayRepo;
-    public \LemurAse\Infrastructure\Persistence\CeibaPaymentRepository $paymentRepo;
+    public \CeibaAse\Infrastructure\Persistence\CeibaPaymentRepository $paymentRepo;
 
     // Services
     public SecurityService $securityService;
@@ -78,7 +78,7 @@ final class AseManager
         $this->logRepo = new CeibaTransactionLogRepository();
         $this->planRepo = new CeibaPlanRepository();
         $this->gatewayRepo = new CeibaGatewayRepository();
-        $this->paymentRepo = new \LemurAse\Infrastructure\Persistence\CeibaPaymentRepository();
+        $this->paymentRepo = new \CeibaAse\Infrastructure\Persistence\CeibaPaymentRepository();
 
         $this->securityService = new SecurityService();
         $this->priceCalculator = new PriceCalculator($this->customPriceRepo);
@@ -353,8 +353,8 @@ final class AseManager
         // In a real scenario, this would use the CustomPriceRepository to save it.
         // As CeibaCustomPriceRepository only has findByClientAndPlanPrice right now, 
         // we use the query builder directly for this demo.
-        \LemurAse\Shared\Infrastructure\CeibaInstance::get()
-            ->query(\LemurAse\Infrastructure\Persistence\TableNames::CUSTOM_PRICES)
+        \CeibaAse\Shared\Infrastructure\CeibaInstance::get()
+            ->query(\CeibaAse\Infrastructure\Persistence\TableNames::CUSTOM_PRICES)
             ->insert($data);
     }
 
@@ -383,8 +383,8 @@ final class AseManager
         $status = $atPeriodEnd ? 'active' : 'canceled';
         $canceledAt = (new \DateTimeImmutable())->format('Y-m-d H:i:s');
 
-        \LemurAse\Shared\Infrastructure\CeibaInstance::get()
-            ->query(\LemurAse\Infrastructure\Persistence\TableNames::SUBSCRIPTIONS)
+        \CeibaAse\Shared\Infrastructure\CeibaInstance::get()
+            ->query(\CeibaAse\Infrastructure\Persistence\TableNames::SUBSCRIPTIONS)
             ->where(['id' => $subscriptionId])
             ->update([
                 'status' => $status,
@@ -410,8 +410,8 @@ final class AseManager
         $result = $adapter->pauseSubscription($sub->externalSubscriptionId());
 
         if (($result['status'] ?? 'failed') === 'success') {
-            \LemurAse\Shared\Infrastructure\CeibaInstance::get()
-                ->query(\LemurAse\Infrastructure\Persistence\TableNames::SUBSCRIPTIONS)
+            \CeibaAse\Shared\Infrastructure\CeibaInstance::get()
+                ->query(\CeibaAse\Infrastructure\Persistence\TableNames::SUBSCRIPTIONS)
                 ->where(['id' => $subscriptionId])
                 ->update(['status' => 'paused']);
         }
@@ -456,7 +456,7 @@ final class AseManager
     public static function getAccountPlans(string $accountRef): array
     {
         $manager = self::getInstance();
-        $accountRef = (string) \LemurAse\Domain\ValueObjects\AccountRef::normalize($accountRef);
+        $accountRef = (string) \CeibaAse\Domain\ValueObjects\AccountRef::normalize($accountRef);
 
         return array_map(fn ($plan) => [
             'id' => $plan->id()->uuid(),
@@ -526,8 +526,8 @@ final class AseManager
     /** Stops offering a plan price (new checkouts); existing subscriptions keep their price. */
     public static function deactivatePlanPrice(string $planPriceId): void
     {
-        \LemurAse\Shared\Infrastructure\CeibaInstance::get()
-            ->query(\LemurAse\Infrastructure\Persistence\TableNames::PLAN_PRICES)
+        \CeibaAse\Shared\Infrastructure\CeibaInstance::get()
+            ->query(\CeibaAse\Infrastructure\Persistence\TableNames::PLAN_PRICES)
             ->where(['id' => $planPriceId])
             ->update(['is_active' => 0]);
     }
@@ -710,7 +710,7 @@ final class AseManager
         }
 
         // Auto-register missing providers from GatewayFormRegistry so all registered providers appear in UI
-        $knownDefinitions = \LemurAse\FormManagement\Infrastructure\GatewayFormRegistry::all();
+        $knownDefinitions = \CeibaAse\FormManagement\Infrastructure\GatewayFormRegistry::all();
         foreach ($knownDefinitions as $provider => $def) {
             if (!isset($existingProviders[$provider])) {
                 $newGw = self::upsertGateway($provider, [], false);
@@ -786,7 +786,7 @@ final class AseManager
     public static function getGatewayCredentialsByProvider(string $provider, ?string $accountRef = null): array
     {
         $manager = self::getInstance();
-        $accountRef = \LemurAse\Domain\ValueObjects\AccountRef::normalize($accountRef);
+        $accountRef = \CeibaAse\Domain\ValueObjects\AccountRef::normalize($accountRef);
         $gateway = $manager->gatewayRepo->findByProviderForAccount($provider, $accountRef, false);
         if ($gateway === null) {
             return [];
@@ -803,8 +803,8 @@ final class AseManager
      */
     public static function getClientLatestPendingOrder(string $clientId): ?array
     {
-        $db = \LemurAse\Shared\Infrastructure\CeibaInstance::get();
-        $row = $db->query(\LemurAse\Infrastructure\Persistence\TableNames::ORDERS)
+        $db = \CeibaAse\Shared\Infrastructure\CeibaInstance::get();
+        $row = $db->query(\CeibaAse\Infrastructure\Persistence\TableNames::ORDERS)
             ->where(['external_client_id' => $clientId, 'status' => 'pending'])
             ->orderBy('created_at', 'DESC')
             ->first();
@@ -879,7 +879,7 @@ final class AseManager
      */
     public static function handleWebhook(string $provider, string $payload, array $headers = [], ?string $accountRef = null): bool
     {
-        return \LemurAse\WebhookManagement\UI\WebhookManager::handle($payload, $headers, $provider, $accountRef);
+        return \CeibaAse\WebhookManagement\UI\WebhookManager::handle($payload, $headers, $provider, $accountRef);
     }
 
     // ── One-time payments (contexts other than plan subscriptions) ───────────
@@ -890,25 +890,25 @@ final class AseManager
      *
      * @return array{payment_id: string, checkout_url: string, external_id: string}
      */
-    public static function createPayment(\LemurAse\Domain\ValueObjects\PaymentRequest $request): array
+    public static function createPayment(\CeibaAse\Domain\ValueObjects\PaymentRequest $request): array
     {
         $manager = self::getInstance();
-        $accountRef = \LemurAse\Domain\ValueObjects\AccountRef::normalize($request->accountRef);
+        $accountRef = \CeibaAse\Domain\ValueObjects\AccountRef::normalize($request->accountRef);
         $gateway = $manager->gatewayRepo->findByProviderForAccount($request->provider, $accountRef, true)
             ?? throw new \RuntimeException("Gateway '{$request->provider}' is not active for this account.");
         if ($accountRef !== null && $gateway->provider() === 'mock') {
             throw new \RuntimeException('The mock gateway cannot charge account payments.');
         }
         $adapter = GatewayAdapterRegistry::make($gateway->provider(), $gateway->credentials());
-        if (!$adapter instanceof \LemurAse\Domain\Gateways\OneTimePaymentGatewayInterface) {
+        if (!$adapter instanceof \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface) {
             throw new \RuntimeException("Gateway '{$request->provider}' does not support one-time payments.");
         }
 
         $currency = strtoupper($request->currency);
-        $payment = new \LemurAse\Domain\Entities\Payment(
+        $payment = new \CeibaAse\Domain\Entities\Payment(
             EntityId::generate(), $request->context, $request->reference, $accountRef, $request->externalClientId,
             $gateway->id(), $gateway->provider(),
-            \LemurAse\Domain\ValueObjects\Money::create($request->amount, \LemurAse\Domain\ValueObjects\Currency::fromString($currency)),
+            \CeibaAse\Domain\ValueObjects\Money::create($request->amount, \CeibaAse\Domain\ValueObjects\Currency::fromString($currency)),
             mb_substr($request->description, 0, 255), metadata: $request->metadata,
         );
         $manager->paymentRepo->save($payment);
@@ -963,14 +963,14 @@ final class AseManager
         }
         $currency = $payment->currency();
         $remainingMinor = $payment->amountMinor() - $payment->refundedMinor();
-        $refundMinor = $amount === null ? $remainingMinor : \LemurAse\Domain\ValueObjects\MinorUnits::toMinor($amount, $currency);
+        $refundMinor = $amount === null ? $remainingMinor : \CeibaAse\Domain\ValueObjects\MinorUnits::toMinor($amount, $currency);
         if ($refundMinor <= 0 || $refundMinor > $remainingMinor) {
             return ['status' => 'failed', 'error' => 'Refund amount must be greater than zero and not exceed the remaining amount.'];
         }
 
         $gateway = $manager->gatewayRepo->findById($payment->gatewayId())
             ?? throw new \RuntimeException("Gateway of payment {$paymentId} not found.");
-        $refundAmount = \LemurAse\Domain\ValueObjects\MinorUnits::fromMinor($refundMinor, $currency);
+        $refundAmount = \CeibaAse\Domain\ValueObjects\MinorUnits::fromMinor($refundMinor, $currency);
         $result = GatewayAdapterRegistry::make($gateway->provider(), $gateway->credentials())
             ->refund((string) ($payment->externalPaymentId() ?: $payment->externalId()), $refundAmount, $reason);
         if (($result['status'] ?? '') !== 'success') {
@@ -979,7 +979,7 @@ final class AseManager
 
         $refundId = (string) ($result['external_refund_id'] ?? '');
         $refundId = $refundId !== '' ? $refundId : 'api-' . EntityId::generate()->uuid();
-        (new \LemurAse\Application\UseCases\ProcessPaymentEvent($manager->paymentRepo, $manager->logRepo))
+        (new \CeibaAse\Application\UseCases\ProcessPaymentEvent($manager->paymentRepo, $manager->logRepo))
             ->applyRefund($payment, $refundId, $refundAmount);
 
         return ['status' => 'success', 'refund_id' => $refundId, 'payment' => self::getPayment($paymentId)];
@@ -1006,13 +1006,13 @@ final class AseManager
             return $payment->toArray();
         }
         // Only the Mock adapter (development) inherits the payment amount.
-        if ($adapter instanceof \LemurAse\Infrastructure\Payments\MockAdapter) {
+        if ($adapter instanceof \CeibaAse\Infrastructure\Payments\MockAdapter) {
             $data['amount'] = $payment->amount()->amount();
             $data['currency'] = $payment->currency();
         }
-        $event = new \LemurAse\WebhookManagement\Domain\WebhookEvent('INITIAL_PAYMENT', $data,
+        $event = new \CeibaAse\WebhookManagement\Domain\WebhookEvent('INITIAL_PAYMENT', $data,
             'verify:' . $payment->provider() . ':' . $payment->externalId(), $payment->provider(), $data);
-        (new \LemurAse\Application\UseCases\ProcessPaymentEvent($manager->paymentRepo, $manager->logRepo))
+        (new \CeibaAse\Application\UseCases\ProcessPaymentEvent($manager->paymentRepo, $manager->logRepo))
             ->execute($payment, $event, $payment->accountRef());
 
         return self::getPayment($paymentId);
@@ -1029,7 +1029,7 @@ final class AseManager
     {
         $manager = self::getInstance();
         $before = (new \DateTimeImmutable())->modify('-' . max(60, $olderThanSeconds) . ' seconds');
-        $useCase = new \LemurAse\Application\UseCases\ProcessPaymentEvent($manager->paymentRepo, $manager->logRepo);
+        $useCase = new \CeibaAse\Application\UseCases\ProcessPaymentEvent($manager->paymentRepo, $manager->logRepo);
         $result = ['verified_paid' => 0, 'expired' => 0];
 
         foreach ($manager->paymentRepo->findStalePending($before, $limit) as $payment) {
@@ -1065,7 +1065,7 @@ final class AseManager
         } catch (\Throwable $e) {
             return ['ok' => false, 'livemode' => null, 'message' => $e->getMessage()];
         }
-        if (!$adapter instanceof \LemurAse\Domain\Gateways\CredentialProbeInterface) {
+        if (!$adapter instanceof \CeibaAse\Domain\Gateways\CredentialProbeInterface) {
             return ['ok' => false, 'livemode' => null, 'message' => "Gateway '{$provider}' cannot test its credentials."];
         }
 
@@ -1080,7 +1080,7 @@ final class AseManager
      */
     public static function getAccountGateways(string $accountRef): array
     {
-        $accountRef = (string) \LemurAse\Domain\ValueObjects\AccountRef::normalize($accountRef);
+        $accountRef = (string) \CeibaAse\Domain\ValueObjects\AccountRef::normalize($accountRef);
 
         return array_map(fn ($g) => [
             'id' => $g->id()->uuid(),
@@ -1125,17 +1125,17 @@ final class AseManager
             }
             // Real providers must report what was charged so it can be checked against the
             // order; only the Mock adapter (development) inherits the order amount.
-            if ($adapter instanceof \LemurAse\Infrastructure\Payments\MockAdapter) {
+            if ($adapter instanceof \CeibaAse\Infrastructure\Payments\MockAdapter) {
                 $eventData['amount'] = $order->amount()->amount();
                 $eventData['currency'] = $order->amount()->currency()->toString();
             }
             $provider = match (true) {
-                $adapter instanceof \LemurAse\Infrastructure\Payments\StripeAdapter => 'stripe',
-                $adapter instanceof \LemurAse\Infrastructure\Payments\MockAdapter => 'mock',
-                $adapter instanceof \LemurAse\Infrastructure\Payments\MercadoPagoAdapter => 'mercadopago',
-                $adapter instanceof \LemurAse\Infrastructure\Payments\AlipayAdapter => 'alipay',
-                $adapter instanceof \LemurAse\Infrastructure\Payments\PaystackAdapter => 'paystack',
-                $adapter instanceof \LemurAse\Infrastructure\Payments\RazorpayAdapter => 'razorpay',
+                $adapter instanceof \CeibaAse\Infrastructure\Payments\StripeAdapter => 'stripe',
+                $adapter instanceof \CeibaAse\Infrastructure\Payments\MockAdapter => 'mock',
+                $adapter instanceof \CeibaAse\Infrastructure\Payments\MercadoPagoAdapter => 'mercadopago',
+                $adapter instanceof \CeibaAse\Infrastructure\Payments\AlipayAdapter => 'alipay',
+                $adapter instanceof \CeibaAse\Infrastructure\Payments\PaystackAdapter => 'paystack',
+                $adapter instanceof \CeibaAse\Infrastructure\Payments\RazorpayAdapter => 'razorpay',
                 default => 'paypal',
             };
             return self::processEvent(
@@ -1154,7 +1154,7 @@ final class AseManager
      */
     public static function processEvent(string $provider, string $action, array $data, string $externalId): bool
     {
-        $event = new \LemurAse\WebhookManagement\Domain\WebhookEvent(
+        $event = new \CeibaAse\WebhookManagement\Domain\WebhookEvent(
             action: $action,
             data: $data,
             externalId: $externalId,
@@ -1163,7 +1163,7 @@ final class AseManager
         );
 
         $manager = self::getInstance();
-        $useCase = new \LemurAse\WebhookManagement\Application\ProcessWebhookUseCase(
+        $useCase = new \CeibaAse\WebhookManagement\Application\ProcessWebhookUseCase(
             $manager->orderRepo,
             $manager->subscriptionRepo,
             $manager->invoiceRepo,
@@ -1181,8 +1181,8 @@ final class AseManager
      */
     public static function getGatewayCustomerId(string $clientId, string $provider): ?string
     {
-        $row = \LemurAse\Shared\Infrastructure\CeibaInstance::get()
-            ->query(\LemurAse\Infrastructure\Persistence\TableNames::CUSTOMERS)
+        $row = \CeibaAse\Shared\Infrastructure\CeibaInstance::get()
+            ->query(\CeibaAse\Infrastructure\Persistence\TableNames::CUSTOMERS)
             ->where(['client_id' => $clientId, 'gateway_provider' => $provider])
             ->first();
 
@@ -1194,7 +1194,7 @@ final class AseManager
      */
     public static function saveGatewayCustomerId(string $clientId, string $provider, string $gatewayCustomerId): void
     {
-        $db = \LemurAse\Shared\Infrastructure\CeibaInstance::get();
+        $db = \CeibaAse\Shared\Infrastructure\CeibaInstance::get();
         $existing = self::getGatewayCustomerId($clientId, $provider);
 
         $data = [
@@ -1205,12 +1205,12 @@ final class AseManager
         ];
 
         if ($existing !== null) {
-            $db->query(\LemurAse\Infrastructure\Persistence\TableNames::CUSTOMERS)
+            $db->query(\CeibaAse\Infrastructure\Persistence\TableNames::CUSTOMERS)
                 ->where(['client_id' => $clientId, 'gateway_provider' => $provider])
                 ->update($data);
         } else {
             $data['created_at'] = (new \DateTimeImmutable())->format('Y-m-d H:i:s');
-            $db->query(\LemurAse\Infrastructure\Persistence\TableNames::CUSTOMERS)->insert($data);
+            $db->query(\CeibaAse\Infrastructure\Persistence\TableNames::CUSTOMERS)->insert($data);
         }
     }
 }

@@ -1,25 +1,25 @@
 <?php
 
-namespace LemurAse\WebhookManagement\UI;
+namespace CeibaAse\WebhookManagement\UI;
 
-use LemurAse\WebhookManagement\Domain\PaymentVerificationException;
+use CeibaAse\WebhookManagement\Domain\PaymentVerificationException;
 
-use LemurAse\AseManager;
-use LemurAse\Application\UseCases\ProcessPaymentEvent;
-use LemurAse\Domain\Entities\Payment;
-use LemurAse\Domain\ValueObjects\AccountRef;
-use LemurAse\Domain\ValueObjects\EntityId;
-use LemurAse\Infrastructure\Http\WebhookUrls;
-use LemurAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\AseManager;
+use CeibaAse\Application\UseCases\ProcessPaymentEvent;
+use CeibaAse\Domain\Entities\Payment;
+use CeibaAse\Domain\ValueObjects\AccountRef;
+use CeibaAse\Domain\ValueObjects\EntityId;
+use CeibaAse\Infrastructure\Http\WebhookUrls;
+use CeibaAse\WebhookManagement\Domain\WebhookEvent;
 use Ramsey\Uuid\Uuid;
-use LemurAse\WebhookManagement\Application\ProcessWebhookUseCase;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\StripeWebhookAdapter;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\PayPalWebhookAdapter;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\MercadoPagoWebhookAdapter;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\AlipayWebhookAdapter;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\PaystackWebhookAdapter;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\RazorpayWebhookAdapter;
-use LemurAse\WebhookManagement\Infrastructure\Adapters\WebhookAdapterInterface;
+use CeibaAse\WebhookManagement\Application\ProcessWebhookUseCase;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\StripeWebhookAdapter;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\PayPalWebhookAdapter;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\MercadoPagoWebhookAdapter;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\AlipayWebhookAdapter;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\PaystackWebhookAdapter;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\RazorpayWebhookAdapter;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\WebhookAdapterInterface;
 
 final class WebhookManager
 {
@@ -99,7 +99,7 @@ final class WebhookManager
         if ($accountRef !== null) {
             // Acknowledged (the provider must not retry forever) but kept for reconciliation.
             if ($event->action !== 'UNKNOWN') {
-                \LemurAse\Infrastructure\Events\AseEventDispatcher::recordOutbox('webhook.unmatched', [
+                \CeibaAse\Infrastructure\Events\AseEventDispatcher::recordOutbox('webhook.unmatched', [
                     'provider' => $providerKey,
                     'account_ref' => $accountRef,
                     'external_id' => $event->externalId,

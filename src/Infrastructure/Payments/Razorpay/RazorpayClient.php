@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments\Razorpay;
+namespace CeibaAse\Infrastructure\Payments\Razorpay;
 
-use LemurAse\Infrastructure\Http\HttpClientFactory;
+use CeibaAse\Infrastructure\Http\HttpClientFactory;
 
 /** Razorpay REST API (https://api.razorpay.com/v1), HTTP basic auth with key id and secret. */
 final class RazorpayClient

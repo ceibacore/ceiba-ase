@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace LemurAse\Infrastructure\Payments\PayPal;
+namespace CeibaAse\Infrastructure\Payments\PayPal;
 
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\ClientException;
-use LemurAse\Infrastructure\Http\HttpClientFactory;
+use CeibaAse\Infrastructure\Http\HttpClientFactory;
 
 /**
  * PayPal Orders v2 operations shared by the payment and webhook adapters.
