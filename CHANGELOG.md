@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.1.0] - 2026-11-22
+
+Bank transfers for plans, confirmed by a person.
+
+### Added
+- `manual` gateway (`ManualAdapter` and its form, with the payer instructions). Its checkout creates the pending order and returns the host's success URL; it never confirms a payment by itself and rejects webhooks.
+- `confirmManualOrder($orderId, $reference, $amount)`: starts the subscription of a `manual` order like any provider payment. An expired order can still be confirmed; the amount must cover the order.
+- `renewManualSubscription($subscriptionId, $reference, $amount, $idempotencyKey)`: the next period starts when the current one ends, so paying early loses nothing.
+- A `RENEWAL_PAYMENT` event may carry `period_start`.
+
 ## [2.0.0] - 2026-11-16
 
 ### Removed
