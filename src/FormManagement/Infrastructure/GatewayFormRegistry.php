@@ -7,6 +7,7 @@ namespace CeibaAse\FormManagement\Infrastructure;
 use CeibaAse\FormManagement\Domain\FieldDefinition;
 use CeibaAse\FormManagement\Domain\GatewayFormDefinitionInterface;
 use CeibaAse\FormManagement\Infrastructure\Definitions\MockFormDefinition;
+use CeibaAse\FormManagement\Infrastructure\Definitions\ManualFormDefinition;
 use CeibaAse\FormManagement\Infrastructure\Definitions\MercadoPagoFormDefinition;
 use CeibaAse\FormManagement\Infrastructure\Definitions\AlipayFormDefinition;
 use CeibaAse\FormManagement\Infrastructure\Definitions\PayPalFormDefinition;
@@ -49,6 +50,7 @@ final class GatewayFormRegistry
         self::register(new AlipayFormDefinition());
         self::register(new PaystackFormDefinition());
         self::register(new RazorpayFormDefinition());
+        self::register(new ManualFormDefinition());
 
         self::$booted = true;
     }

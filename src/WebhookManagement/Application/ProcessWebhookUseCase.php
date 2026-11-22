@@ -172,7 +172,8 @@ final class ProcessWebhookUseCase
         if (!$subscription) throw new \Exception("Subscription not found for renewal.");
 
         $planPrice = $this->planPriceRepo->findById($subscription->planPriceId());
-        $newStart = new \DateTimeImmutable();
+        // Providers renew at the end of the period ("now"); a manual renewal may say where it starts.
+        $newStart = isset($data['period_start']) ? new \DateTimeImmutable((string) $data['period_start']) : new \DateTimeImmutable();
         $newEnd = BillingPeriodCalculator::calculate($planPrice, $newStart);
 
         $updatedSub = new Subscription(

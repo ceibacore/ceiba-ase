@@ -1149,6 +1149,78 @@ final class AseManager
         return false;
     }
 
+    // ── Manual payments (bank transfers confirmed by a person) ──────────────
+
+    /**
+     * Confirms a transfer for a pending order of the manual gateway: the subscription starts
+     * exactly as with any provider. The recorded amount must cover the order.
+     */
+    public static function confirmManualOrder(string $orderId, string $reference, float $amount): bool
+    {
+        $manager = self::getInstance();
+        $order = $manager->orderRepo->findById(EntityId::fromString($orderId))
+            ?? throw new \RuntimeException("Order not found: {$orderId}");
+        $manager->assertManualGateway($order->gatewayId());
+
+        return self::processEvent(\CeibaAse\Infrastructure\Payments\ManualAdapter::PROVIDER, 'INITIAL_PAYMENT', [
+            'internal_order_id'        => $order->id()->uuid(),
+            'external_client_id'       => $order->externalClientId(),
+            'gateway_id'               => $order->gatewayId()->uuid(),
+            'external_subscription_id' => 'manual_sub_' . $order->id()->uuid(),
+            'external_transaction_id'  => $reference,
+            'amount'                   => $amount,
+            'currency'                 => $order->amount()->currency()->toString(),
+            'status'                   => 'paid',
+        ], 'manual_' . $order->id()->uuid());
+    }
+
+    /**
+     * Records a transfer for the next period of a manual subscription. The new period starts
+     * when the current one ends (or today, if it already ended), so paying early loses nothing.
+     * The idempotency key (the host's record of the transfer) makes a repeated call harmless.
+     */
+    public static function renewManualSubscription(string $subscriptionId, string $reference, float $amount, ?string $idempotencyKey = null): bool
+    {
+        $manager = self::getInstance();
+        $subscription = $manager->subscriptionRepo->findById(EntityId::fromString($subscriptionId))
+            ?? throw new \RuntimeException("Subscription not found: {$subscriptionId}");
+        $manager->assertManualGateway($subscription->gatewayId());
+        if ($subscription->status() === 'canceled' || !$subscription->externalSubscriptionId()) {
+            throw new \CeibaAse\WebhookManagement\Domain\PaymentVerificationException('A canceled subscription cannot be renewed.');
+        }
+
+        $price = $manager->planPriceRepo->findById($subscription->planPriceId())
+            ?? throw new \RuntimeException('PlanPrice not found.');
+        $currency = $price->price()->currency()->toString();
+        $minor = fn (float $v): int => \CeibaAse\Domain\ValueObjects\MinorUnits::toMinor($v, $currency);
+        if ($minor($amount) < $minor($price->price()->amount())) {
+            throw new \CeibaAse\WebhookManagement\Domain\PaymentVerificationException(
+                sprintf('Paid amount %s %s is lower than the plan price.', $amount, $currency));
+        }
+
+        $now = new \DateTimeImmutable();
+        $end = $subscription->currentPeriodEnd();
+
+        return self::processEvent(\CeibaAse\Infrastructure\Payments\ManualAdapter::PROVIDER, 'RENEWAL_PAYMENT', [
+            'external_subscription_id' => $subscription->externalSubscriptionId(),
+            'external_client_id'       => $subscription->externalClientId(),
+            'gateway_id'               => $subscription->gatewayId()->uuid(),
+            'external_transaction_id'  => $reference,
+            'amount'                   => $amount,
+            'currency'                 => $currency,
+            'period_start'             => ($end !== null && $end > $now ? $end : $now)->format(DATE_ATOM),
+            'status'                   => 'paid',
+        ], 'manual_renewal_' . ($idempotencyKey ?? $subscriptionId . '_' . $reference));
+    }
+
+    private function assertManualGateway(EntityId $gatewayId): void
+    {
+        $gateway = $this->gatewayRepo->findById($gatewayId);
+        if (!$gateway || $gateway->provider() !== \CeibaAse\Infrastructure\Payments\ManualAdapter::PROVIDER) {
+            throw new \CeibaAse\WebhookManagement\Domain\PaymentVerificationException('Only manual-gateway orders can be confirmed by hand.');
+        }
+    }
+
     /**
      * Process a normalized event (already validated).
      */

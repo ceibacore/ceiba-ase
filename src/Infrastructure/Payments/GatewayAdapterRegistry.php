@@ -54,6 +54,11 @@ final class GatewayAdapterRegistry
             });
         }
 
+        // Bank transfers: confirmed by a person, never by the adapter.
+        if (!isset(self::$factories['manual'])) {
+            self::register('manual', fn (array $credentials = []): PaymentGatewayInterface => new ManualAdapter());
+        }
+
         // Default Mock adapter
         if (!isset(self::$factories['mock'])) {
             self::register('mock', function (array $credentials = []): PaymentGatewayInterface {
