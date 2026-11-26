@@ -804,10 +804,7 @@ All technical documents live in [`docs/`](docs/) and [`docs-ia/ase/`](../docs-ia
 
 The `GatewayFormManager` provides a provider-agnostic, secure, and standalone gateway credential configuration system. It renders server-side HTML, protects from CSRF (stateless), encrypts credentials at rest (AES-256-GCM), and validates input.
 
-👉 **[View the full Gateway Configuration Documentation](GATEWAY_FORMMANAGER.md)** for:
-- Detailed Architecture & Files Breakdown
-- API Use Cases (Rendering, Processing, Persisting)
-- Example of Integration in **Laravel**
+The detailed architecture and integration guide are internal to the Ceiba team; ask them if you integrate this package.
 
 ### Environment Variables
 
