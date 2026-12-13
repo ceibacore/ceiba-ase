@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-13
+
+Which currencies each provider can charge.
+
+### Added
+- `ProviderCurrencies::supports($provider, $currency)` and `ProviderCurrencies::for($provider)`: conservative ISO 4217 lists per provider, asked without an adapter or credentials. `manual` and `mock` charge any currency; unknown providers charge none.
+
 ## [2.1.0] - 2026-11-22
 
 Bank transfers for plans, confirmed by a person.
