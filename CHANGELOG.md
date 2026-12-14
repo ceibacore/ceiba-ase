@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.3.0] - 2026-12-14
+
+Authorize.net for academies (Accept Hosted by redirection, PCI SAQ A).
+
+### Added
+- `authorizenet` gateway: `AuthorizeNetAdapter` and `AuthorizeNet/` (JSON API client without the official SDK, signature, hosted form, events, refunds, lookup, webhooks API, account check). One-time card payments only; one currency per account.
+- `FormPostCheckoutInterface` and `CheckoutUrls::resolveUsing()` (provider, payment id, account, success and cancel URLs): gateways opened with a form POST return the host's bridge page as `checkout_url`; `Application\Payments\HostedCheckout::form()` gives that page a fresh form (token) for a pending payment of the host's account.
+- `WebhookRegistrationInterface` and `Application\Payments\GatewayWebhookSync::sync()`: register or reactivate an account's webhook endpoint through the provider API.
+- Webhooks: `X-ANET-Signature` (HMAC-SHA512 with the Signature Key); each event is checked against the transaction details before it is applied. Refunds void unsettled charges (full only) and refund settled ones; ids match the webhook so they apply once. Stale payments are looked up by invoice number before they expire.
+- The credential check returns the account `currency`; `ProviderCurrencies` lists Authorize.net.
+
 ## [2.2.0] - 2026-12-13
 
 Which currencies each provider can charge.

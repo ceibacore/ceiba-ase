@@ -12,6 +12,7 @@ use CeibaAse\FormManagement\Infrastructure\Definitions\MercadoPagoFormDefinition
 use CeibaAse\FormManagement\Infrastructure\Definitions\AlipayFormDefinition;
 use CeibaAse\FormManagement\Infrastructure\Definitions\PayPalFormDefinition;
 use CeibaAse\FormManagement\Infrastructure\Definitions\PaystackFormDefinition;
+use CeibaAse\FormManagement\Infrastructure\Definitions\AuthorizeNetFormDefinition;
 use CeibaAse\FormManagement\Infrastructure\Definitions\RazorpayFormDefinition;
 use CeibaAse\FormManagement\Infrastructure\Definitions\StripeFormDefinition;
 
@@ -50,6 +51,7 @@ final class GatewayFormRegistry
         self::register(new AlipayFormDefinition());
         self::register(new PaystackFormDefinition());
         self::register(new RazorpayFormDefinition());
+        self::register(new AuthorizeNetFormDefinition());
         self::register(new ManualFormDefinition());
 
         self::$booted = true;

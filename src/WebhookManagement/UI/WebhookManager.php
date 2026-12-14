@@ -19,6 +19,7 @@ use CeibaAse\WebhookManagement\Infrastructure\Adapters\MercadoPagoWebhookAdapter
 use CeibaAse\WebhookManagement\Infrastructure\Adapters\AlipayWebhookAdapter;
 use CeibaAse\WebhookManagement\Infrastructure\Adapters\PaystackWebhookAdapter;
 use CeibaAse\WebhookManagement\Infrastructure\Adapters\RazorpayWebhookAdapter;
+use CeibaAse\WebhookManagement\Infrastructure\Adapters\AuthorizeNetWebhookAdapter;
 use CeibaAse\WebhookManagement\Infrastructure\Adapters\WebhookAdapterInterface;
 
 final class WebhookManager
@@ -30,6 +31,7 @@ final class WebhookManager
         'alipay'      => AlipayWebhookAdapter::class,
         'paystack'    => PaystackWebhookAdapter::class,
         'razorpay'    => RazorpayWebhookAdapter::class,
+        'authorizenet' => AuthorizeNetWebhookAdapter::class,
     ];
 
     /**

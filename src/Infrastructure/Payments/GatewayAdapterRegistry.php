@@ -121,6 +121,17 @@ final class GatewayAdapterRegistry
             });
         }
 
+        // Default Authorize.net adapter (Accept Hosted; webhooks signed with the Signature Key)
+        if (!isset(self::$factories['authorizenet'])) {
+            self::register('authorizenet', fn (array $credentials): PaymentGatewayInterface => new AuthorizeNetAdapter(
+                (string) ($credentials['api_login_id'] ?? throw new \RuntimeException("Authorize.net credential 'api_login_id' missing.")),
+                (string) ($credentials['transaction_key'] ?? throw new \RuntimeException("Authorize.net credential 'transaction_key' missing.")),
+                (string) ($credentials['signature_key'] ?? ''),
+                filter_var($credentials['sandbox'] ?? false, FILTER_VALIDATE_BOOLEAN),
+                (string) ($credentials['currency'] ?? ''),
+            ));
+        }
+
         self::$booted = true;
     }
 
