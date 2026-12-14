@@ -29,7 +29,8 @@ final class AuthorizeNetCheckoutTest extends AuthorizeNetTestCase
         $payment = $this->payment();
         $session = $this->adapter()->createPaymentSession($payment, 'https://academy.test/ok', 'https://academy.test/cancel');
 
-        $this->assertSame("https://academy.test/marketplace/pay/{$payment->id()->uuid()}/card?signature=abc", $session['checkout_url']);
+        $this->assertSame("https://academy.test/marketplace/pay/{$payment->id()->uuid()}/card?ok=https%3A%2F%2Facademy.test%2Fok"
+            . '&back=https%3A%2F%2Facademy.test%2Fcancel&signature=abc', $session['checkout_url']);
         $this->assertMatchesRegularExpression('/^AN[0-9A-F]{18}$/', $session['external_id']);
         $this->assertCount(0, $this->sent);
     }

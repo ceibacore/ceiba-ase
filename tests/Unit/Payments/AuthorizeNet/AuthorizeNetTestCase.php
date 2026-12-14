@@ -33,7 +33,8 @@ abstract class AuthorizeNetTestCase extends TestCase
         $stack->push(Middleware::history($this->sent));
         HttpClientFactory::useHandler($stack);
         CustomerContacts::resolveUsing(fn (string $id) => ['email' => "{$id}@students.test", 'name' => 'Student']);
-        CheckoutUrls::resolveUsing(fn (string $provider, string $id, ?string $account) => "https://academy.test/marketplace/pay/{$id}/card?signature=abc");
+        CheckoutUrls::resolveUsing(fn (string $provider, string $id, ?string $account, string $ok, string $back) =>
+            "https://academy.test/marketplace/pay/{$id}/card?ok=" . rawurlencode($ok) . '&back=' . rawurlencode($back) . '&signature=abc');
         $this->previousLog = ini_set('error_log', '/dev/null') ?: null;
     }
 

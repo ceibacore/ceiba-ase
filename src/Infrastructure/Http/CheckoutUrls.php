@@ -8,16 +8,20 @@ namespace CeibaAse\Infrastructure\Http;
  * Checkout URL of gateways that cannot be opened with a plain redirect (a form POST with a
  * short-lived token): the host serves a page that asks ceiba-ase for a fresh form.
  *
- *   CheckoutUrls::resolveUsing(fn (string $provider, string $paymentId, ?string $accountRef) => …);
+ *   CheckoutUrls::resolveUsing(fn (string $provider, string $paymentId, ?string $accountRef,
+ *       string $successUrl, string $cancelUrl) => …);
+ *
+ * The page needs the payment's return URLs to build the form: the host carries them in its
+ * own (signed) URL.
  */
 final class CheckoutUrls
 {
-    /** @var (callable(string, string, ?string): ?string)|null */
+    /** @var (callable(string, string, ?string, string, string): ?string)|null */
     private static $resolver = null;
 
     private function __construct() {}
 
-    /** @param (callable(string, string, ?string): ?string)|null $resolver */
+    /** @param (callable(string, string, ?string, string, string): ?string)|null $resolver */
     public static function resolveUsing(?callable $resolver): void
     {
         self::$resolver = $resolver;
@@ -28,9 +32,9 @@ final class CheckoutUrls
      *
      * @throws \RuntimeException when the host gave none or an unusable one.
      */
-    public static function for(string $provider, string $paymentId, ?string $accountRef = null): string
+    public static function for(string $provider, string $paymentId, ?string $accountRef = null, string $successUrl = '', string $cancelUrl = ''): string
     {
-        $url = self::$resolver === null ? null : (self::$resolver)($provider, $paymentId, $accountRef);
+        $url = self::$resolver === null ? null : (self::$resolver)($provider, $paymentId, $accountRef, $successUrl, $cancelUrl);
         if ($url === null || $url === '') {
             throw new \RuntimeException("No checkout page configured for {$provider}: call CheckoutUrls::resolveUsing().");
         }

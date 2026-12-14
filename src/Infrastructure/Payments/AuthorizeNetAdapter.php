@@ -55,7 +55,7 @@ final class AuthorizeNetAdapter implements PaymentGatewayInterface, OneTimePayme
         $this->assertCurrency($payment);
 
         return [
-            'checkout_url' => CheckoutUrls::for(self::PROVIDER, $payment->id()->uuid(), $payment->accountRef()),
+            'checkout_url' => CheckoutUrls::for(self::PROVIDER, $payment->id()->uuid(), $payment->accountRef(), $successUrl, $cancelUrl),
             'external_id' => AuthorizeNetHostedForm::newInvoiceNumber(),
         ];
     }
