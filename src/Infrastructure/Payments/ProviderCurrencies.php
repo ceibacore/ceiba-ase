@@ -26,6 +26,8 @@ final class ProviderCurrencies
         'mercadopago' => 'ARS BRL CLP COP MXN PEN UYU',
         'razorpay' => 'INR',
         'alipay' => 'CNY',
+        // One currency per account (checked against the account at checkout).
+        'authorizenet' => 'USD CAD GBP EUR CHF DKK NOK PLN SEK AUD NZD',
     ];
 
     public static function supports(string $provider, string $currency): bool
