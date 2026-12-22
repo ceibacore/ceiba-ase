@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.4.0] - 2026-12-22
+
+Configuration from the host, not only from the process environment (found on ceiba-bench, H-30).
+
+### Added
+- `Shared\Infrastructure\AseConfig`: values passed to `Ase::boot()` are read first, then `$_ENV`, then `getenv()`.
+  `environment()` (ASE_ENV, else APP_ENV, else production) and `isLocalEnvironment()`.
+
+### Fixed
+- With a cached Laravel configuration `.env` is no longer in the environment: ASE assumed production and
+  `CeibaGatewayRepository` required `GATEWAY_ENCRYPTION_KEY` on every page. `CeibaGatewayRepository`,
+  `CredentialEncryptor`, `GatewayAdapterRegistry` (mock guard), the form CSRF secret and `EnvironmentGuard` now read
+  through `AseConfig`, so hosts pass `APP_ENV`, the key and the secrets in `Ase::boot()`.
+
 ## [2.3.0] - 2026-12-14
 
 Authorize.net for academies (Accept Hosted by redirection, PCI SAQ A).

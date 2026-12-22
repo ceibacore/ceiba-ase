@@ -17,14 +17,10 @@ class EnvironmentGuard
     public static function check(): void
     {
         // Preferimos configuración namespaced ASE_DB_* para evitar colisión con CMS/DB_*.
-        $hasNamespacedAseConfig = (isset($_ENV['ASE_DB_HOST']) || getenv('ASE_DB_HOST')) &&
-            (isset($_ENV['ASE_DB_PORT']) || getenv('ASE_DB_PORT')) &&
-            (isset($_ENV['ASE_DB_DATABASE']) || getenv('ASE_DB_DATABASE'));
+        $hasNamespacedAseConfig = AseConfig::has('ASE_DB_HOST') && AseConfig::has('ASE_DB_PORT') && AseConfig::has('ASE_DB_DATABASE');
 
         // Fallback legacy para entornos antiguos.
-        $hasLegacyDbConfig = (isset($_ENV['DB_HOST']) || getenv('DB_HOST')) &&
-            (isset($_ENV['DB_PORT']) || getenv('DB_PORT')) &&
-            (isset($_ENV['DB_DATABASE']) || getenv('DB_DATABASE'));
+        $hasLegacyDbConfig = AseConfig::has('DB_HOST') && AseConfig::has('DB_PORT') && AseConfig::has('DB_DATABASE');
 
         if (!$hasNamespacedAseConfig && !$hasLegacyDbConfig) {
             try {
@@ -36,7 +32,7 @@ class EnvironmentGuard
 
         $missing = [];
         foreach (self::$requiredVars as $var) {
-            if (!isset($_ENV[$var]) && !getenv($var)) {
+            if (!AseConfig::has($var)) {
                 $missing[] = $var;
             }
         }
@@ -113,6 +109,6 @@ class EnvironmentGuard
 
     public static function get(string $key, $default = null)
     {
-        return $_ENV[$key] ?? getenv($key) ?: $default;
+        return AseConfig::get($key) ?? $default;
     }
 }

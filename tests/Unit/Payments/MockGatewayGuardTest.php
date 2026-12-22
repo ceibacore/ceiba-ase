@@ -14,6 +14,7 @@ final class MockGatewayGuardTest extends TestCase
 
     protected function setUp(): void
     {
+        \CeibaAse\Shared\Infrastructure\AseConfig::reset();
         foreach (['ASE_ENV', 'APP_ENV', 'ASE_ALLOW_MOCK_GATEWAY'] as $key) {
             $this->previous[$key] = getenv($key);
             putenv($key);
