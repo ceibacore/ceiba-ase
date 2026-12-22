@@ -8,6 +8,7 @@ use CeibaAse\Domain\Entities\Gateway;
 use CeibaAse\Domain\Repositories\GatewayRepositoryInterface;
 use CeibaAse\Domain\ValueObjects\EntityId;
 use CeibaAse\Infrastructure\Security\CredentialEncryptor;
+use CeibaAse\Shared\Infrastructure\AseConfig;
 use CeibaAse\Shared\Infrastructure\CeibaInstance;
 
 final class CeibaGatewayRepository implements GatewayRepositoryInterface
@@ -17,9 +18,8 @@ final class CeibaGatewayRepository implements GatewayRepositoryInterface
     public function __construct()
     {
         // Enforce GATEWAY_ENCRYPTION_KEY in production / non-local environments
-        $key = (string) getenv('GATEWAY_ENCRYPTION_KEY');
-        $env = (string) (getenv('APP_ENV') ?: 'production');
-        $isLocalDev = in_array(strtolower($env), ['local', 'testing', 'dev', 'development'], true);
+        $key = (string) AseConfig::get('GATEWAY_ENCRYPTION_KEY', '');
+        $isLocalDev = AseConfig::isLocalEnvironment();
 
         if ($key === '' && !$isLocalDev) {
             throw new \RuntimeException(

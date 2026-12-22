@@ -26,7 +26,7 @@ final class CredentialEncryptor
 
     public function __construct(?string $base64Key = null)
     {
-        $raw = $base64Key ?? (string) getenv('GATEWAY_ENCRYPTION_KEY');
+        $raw = $base64Key ?? (string) \CeibaAse\Shared\Infrastructure\AseConfig::get('GATEWAY_ENCRYPTION_KEY', '');
 
         if ($raw === '') {
             throw new \RuntimeException(

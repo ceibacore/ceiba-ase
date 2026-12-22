@@ -594,9 +594,9 @@ abstract class AbstractFormManager
      */
     private static function csrfSecret(): string
     {
-        $secret = (string) getenv('GATEWAY_CSRF_SECRET');
+        $secret = (string) \CeibaAse\Shared\Infrastructure\AseConfig::get('GATEWAY_CSRF_SECRET', '');
         if ($secret === '') {
-            $secret = (string) getenv('GATEWAY_SERVICE_SECRET');
+            $secret = (string) \CeibaAse\Shared\Infrastructure\AseConfig::get('GATEWAY_SERVICE_SECRET', '');
         }
         if ($secret === '') {
             throw new \RuntimeException(

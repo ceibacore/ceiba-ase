@@ -31,7 +31,13 @@ final class Ase
      */
     public static function boot(array $config = []): void
     {
+        // ASE reads these first (AseConfig): hosts pass their own configuration, which keeps working when the
+        // host caches its configuration and stops loading .env into the environment.
+        \CeibaAse\Shared\Infrastructure\AseConfig::set($config);
         foreach ($config as $key => $value) {
+            if ($value === null) {
+                continue;
+            }
             $value = (string) $value;
             putenv("{$key}={$value}");
             $_ENV[$key] = $value;
