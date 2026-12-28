@@ -46,4 +46,23 @@ final class StripeSubscriptionNoticeTest extends TestCase
             $this->assertSame('sub_1', $event->data['external_subscription_id']);
         }
     }
+
+    /** @return array<string, mixed> */
+    private function invoice(string $reason): array
+    {
+        return ['id' => 'in_1', 'object' => 'invoice', 'amount_paid' => 100, 'currency' => 'usd', 'subscription' => 'sub_1', 'billing_reason' => $reason,
+            'period_start' => 1700000000, 'period_end' => 1800000000, // of the invoice: the period that ended
+            'lines' => ['data' => [['period' => ['start' => 1800000000, 'end' => 1800000000]], ['period' => ['start' => 1800000000, 'end' => 1802600000]]]]];
+    }
+
+    public function test_the_first_invoice_is_not_a_renewal(): void
+    {
+        $this->assertSame('UNKNOWN', $this->parse('invoice.payment_succeeded', $this->invoice('subscription_create'))->action);
+    }
+
+    public function test_a_renewal_carries_the_period_that_was_paid(): void
+    {
+        $event = $this->parse('invoice.payment_succeeded', $this->invoice('subscription_cycle'));
+        $this->assertSame(['RENEWAL_PAYMENT', '@1800000000', '@1802600000'], [$event->action, $event->data['period_start'], $event->data['period_end']]);
+    }
 }

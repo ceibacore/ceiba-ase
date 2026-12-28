@@ -64,7 +64,8 @@ final class StripeWebhookAdapter implements WebhookAdapterInterface
                 ? 'INITIAL_PAYMENT' : 'UNKNOWN',
             'checkout.session.async_payment_succeeded' => 'INITIAL_PAYMENT',
             'checkout.session.async_payment_failed' => 'PAYMENT_FAILED',
-            'invoice.payment_succeeded'  => 'RENEWAL_PAYMENT',
+            // The first invoice of a subscription is the checkout that activates it, not a renewal.
+            'invoice.payment_succeeded'  => ($data['billing_reason'] ?? '') === 'subscription_create' ? 'UNKNOWN' : 'RENEWAL_PAYMENT',
             'invoice.payment_failed'     => 'PAYMENT_FAILED',
             'customer.subscription.deleted' => 'SUBSCRIPTION_CANCELED',
             'customer.subscription.updated' => 'SUBSCRIPTION_UPDATED',
@@ -115,6 +116,16 @@ final class StripeWebhookAdapter implements WebhookAdapterInterface
             $normalized['reason'] = (string) ($data['reason'] ?? '');
             // won | lost; warning_closed (inquiry closed without a chargeback) is not an outcome.
             $normalized['outcome'] = in_array($data['status'] ?? '', ['won', 'lost'], true) ? $data['status'] : null;
+        }
+
+        // The period that was paid is the one of the invoice's lines; the invoice's own is the period before it.
+        if ($action === 'RENEWAL_PAYMENT') {
+            $periods = array_filter(array_column($data['lines']['data'] ?? [], 'period'), fn ($p) => ($p['end'] ?? 0) > ($p['start'] ?? 0));
+            if ($periods !== []) {
+                usort($periods, fn ($a, $b) => $b['end'] <=> $a['end']);
+                $normalized['period_start'] = '@' . $periods[0]['start'];
+                $normalized['period_end'] = '@' . $periods[0]['end'];
+            }
         }
 
         // Specific mappings for SUBSCRIPTION_UPDATED

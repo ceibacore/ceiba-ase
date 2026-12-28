@@ -178,9 +178,12 @@ final class ProcessWebhookUseCase
         if (!$subscription) throw new \Exception("Subscription not found for renewal.");
 
         $planPrice = $this->planPriceRepo->findById($subscription->planPriceId());
-        // Providers renew at the end of the period ("now"); a manual renewal may say where it starts.
-        $newStart = isset($data['period_start']) ? new \DateTimeImmutable((string) $data['period_start']) : new \DateTimeImmutable();
-        $newEnd = BillingPeriodCalculator::calculate($planPrice, $newStart);
+        // The period the notice says; without it, one that starts now.
+        $newStart = isset($data['period_start']) ? self::moment((string) $data['period_start']) : new \DateTimeImmutable();
+        $newEnd = isset($data['period_end']) ? self::moment((string) $data['period_end']) : BillingPeriodCalculator::calculate($planPrice, $newStart);
+        if (isset($data['period_end']) && $subscription->currentPeriodEnd() > $newEnd) { // an older invoice, paid late
+            [$newStart, $newEnd] = [$subscription->currentPeriodStart(), $subscription->currentPeriodEnd()];
+        }
         // Paying the next period by hand undoes a scheduled cancellation. A provider's late charge notice does not:
         // the provider reports itself when the cancellation is undone (SUBSCRIPTION_UPDATED).
         $canceledAt = $provider === \CeibaAse\Infrastructure\Payments\ManualAdapter::PROVIDER || $subscription->status() === 'canceled'
@@ -202,6 +205,12 @@ final class ProcessWebhookUseCase
             'invoice_reference' => (string) ($data['external_transaction_id'] ?? ''),
             'expires_at'      => $newEnd?->format(DATE_ATOM),
         ], 'subscription', $subscription->id()->uuid());
+    }
+
+    /** A date, or a Unix time as "@1800000000", in the time zone dates are stored in. */
+    private static function moment(string $value): \DateTimeImmutable
+    {
+        return (new \DateTimeImmutable($value))->setTimezone(new \DateTimeZone(date_default_timezone_get()));
     }
 
     private function handlePaymentFailed(array $data): void

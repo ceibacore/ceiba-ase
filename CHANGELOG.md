@@ -21,6 +21,8 @@ Cancelling at the end of the period (FEAT-061).
 - Cancelling or pausing a Stripe subscription always failed: `StripeAdapter` called an undefined method.
 - Scheduling a cancellation turned `trialing` and `past_due` subscriptions into `active`.
 - A failed charge, or a late renewal notice of a provider, cleared `canceled_at`.
+- The first invoice of a Stripe subscription was taken as a renewal: a second invoice and a second `subscription.renewed`.
+- A Stripe renewal ends when Stripe says. It was counted from the arrival of the notice, so a charge that succeeded late gave extra days.
 - Stripe API 2025-03-31 and later: the period of a subscription and the subscription of an invoice are read from their new place.
 
 ## [2.4.0] - 2026-12-22

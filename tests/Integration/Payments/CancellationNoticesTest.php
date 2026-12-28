@@ -63,4 +63,20 @@ final class CancellationNoticesTest extends TestCase
         $this->notice('SUBSCRIPTION_UPDATED', ['new_status' => 'active', 'cancel_scheduled' => false], 'evt_3');
         $this->assertNull($this->row()['canceled_at']);
     }
+
+    public function test_a_renewal_paid_late_ends_when_the_provider_says(): void
+    {
+        $this->subscription();
+        $start = strtotime((string) $this->row()['current_period_end']) - 5 * 86400;
+        $end = $start + 31 * 86400;
+        $renewed = [];
+        AseManager::listen('subscription.renewed', function (array $payload) use (&$renewed) { $renewed[] = $payload; });
+        $this->notice('RENEWAL_PAYMENT', ['amount' => 100.0, 'period_start' => "@{$start}", 'period_end' => "@{$end}"], 'evt_1');
+        $this->assertSame($end, strtotime((string) $this->row()['current_period_end']));
+        $this->assertSame($end, strtotime($renewed[0]['expires_at']));
+
+        // An older invoice paid afterwards does not shorten it.
+        $this->notice('RENEWAL_PAYMENT', ['amount' => 100.0, 'period_start' => '@' . ($start - 86400), 'period_end' => "@{$start}"], 'evt_2');
+        $this->assertSame($end, strtotime((string) $this->row()['current_period_end']));
+    }
 }
