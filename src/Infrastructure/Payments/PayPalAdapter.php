@@ -13,7 +13,7 @@ use CeibaAse\Domain\Entities\Order;
  *
  * SECURITY: Webhook signature verification must use PayPal's certificate-based verification.
  */
-final class PayPalAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
+final class PayPalAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimeOnlyInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     public function __construct(
         private readonly string $clientId,

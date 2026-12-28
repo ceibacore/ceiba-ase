@@ -50,11 +50,12 @@ final class ProcessWebhookUseCase
 
         // 2. Atomic Transaction
         return $db->transaction(function() use ($action, $data, $event) {
+            $canceled = null;
             match($action) {
                 'INITIAL_PAYMENT'       => $this->handleInitialPayment($data),
-                'RENEWAL_PAYMENT'       => $this->handleRenewal($data),
+                'RENEWAL_PAYMENT'       => $this->handleRenewal($data, $event->provider),
                 'PAYMENT_FAILED'        => $this->handlePaymentFailed($data),
-                'SUBSCRIPTION_CANCELED' => $this->handleCancellation($data),
+                'SUBSCRIPTION_CANCELED' => $canceled = $this->handleCancellation($data),
                 'SUBSCRIPTION_UPDATED'  => $this->handleSubscriptionUpdated($data),
                 'REFUND_PROCESSED'      => $this->handleRefund($data),
                 'UNKNOWN'               => true, // Gracefully ignore unhandled events
@@ -66,6 +67,11 @@ final class ProcessWebhookUseCase
             // Log Transaction
             if (in_array($action, ['INITIAL_PAYMENT', 'RENEWAL_PAYMENT', 'PAYMENT_FAILED', 'SUBSCRIPTION_UPDATED', 'REFUND_PROCESSED'])) {
                 $this->logTransaction($action, $data, $event);
+            }
+
+            // Logged so that a repeated notice is not applied again as an immediate cancellation.
+            if ($canceled !== null) {
+                $this->logTransaction($action, $canceled, $event);
             }
 
             return true;
@@ -166,7 +172,7 @@ final class ProcessWebhookUseCase
         }
     }
 
-    private function handleRenewal(array $data): void
+    private function handleRenewal(array $data, string $provider): void
     {
         $subscription = $this->subRepo->findByExternalId($data['external_subscription_id']);
         if (!$subscription) throw new \Exception("Subscription not found for renewal.");
@@ -175,11 +181,15 @@ final class ProcessWebhookUseCase
         // Providers renew at the end of the period ("now"); a manual renewal may say where it starts.
         $newStart = isset($data['period_start']) ? new \DateTimeImmutable((string) $data['period_start']) : new \DateTimeImmutable();
         $newEnd = BillingPeriodCalculator::calculate($planPrice, $newStart);
+        // Paying the next period by hand undoes a scheduled cancellation. A provider's late charge notice does not:
+        // the provider reports itself when the cancellation is undone (SUBSCRIPTION_UPDATED).
+        $canceledAt = $provider === \CeibaAse\Infrastructure\Payments\ManualAdapter::PROVIDER || $subscription->status() === 'canceled'
+            ? null : $subscription->canceledAt();
 
         $updatedSub = new Subscription(
             $subscription->id(), $subscription->orderId(), $subscription->externalClientId(),
             $subscription->planPriceId(), $subscription->gatewayId(), 'active',
-            $newStart, $newEnd, null, $subscription->externalSubscriptionId()
+            $newStart, $newEnd, $canceledAt, $subscription->externalSubscriptionId()
         );
         $this->subRepo->save($updatedSub);
 
@@ -203,7 +213,7 @@ final class ProcessWebhookUseCase
             $subscription->id(), $subscription->orderId(), $subscription->externalClientId(),
             $subscription->planPriceId(), $subscription->gatewayId(), 'past_due',
             $subscription->currentPeriodStart(), $subscription->currentPeriodEnd(),
-            null, $subscription->externalSubscriptionId()
+            $subscription->canceledAt(), $subscription->externalSubscriptionId()
         );
         $this->subRepo->save($updatedSub);
 
@@ -212,23 +222,27 @@ final class ProcessWebhookUseCase
         ], 'subscription', $subscription->id()->uuid());
     }
 
-    private function handleCancellation(array $data): void
+    /** @return array<string, mixed> the event data with the client and gateway of the subscription, for the log */
+    private function handleCancellation(array $data): ?array
     {
         $subscription = $this->subRepo->findByExternalId($data['external_subscription_id']);
-        if (!$subscription) return;
+        if (!$subscription) return null;
 
+        $scheduled = $subscription->canceledAt() !== null && $subscription->status() !== 'canceled';
         $updatedSub = new Subscription(
             $subscription->id(), $subscription->orderId(), $subscription->externalClientId(),
             $subscription->planPriceId(), $subscription->gatewayId(), 'canceled',
             $subscription->currentPeriodStart(), $subscription->currentPeriodEnd(),
-            new \DateTimeImmutable(), $subscription->externalSubscriptionId()
+            $scheduled ? $subscription->canceledAt() : new \DateTimeImmutable(), $subscription->externalSubscriptionId()
         );
         $this->subRepo->save($updatedSub);
 
         AseEventDispatcher::dispatch('subscription.canceled', $this->subscriptionContext($subscription) + [
-            'immediate'       => true,
+            'immediate'       => !$scheduled, // false: the end of a cancellation scheduled earlier
             'expires_at'      => $subscription->currentPeriodEnd()?->format(DATE_ATOM),
         ], 'subscription', $subscription->id()->uuid());
+
+        return ['external_client_id' => $subscription->externalClientId(), 'gateway_id' => $subscription->gatewayId()->uuid()] + $data + ['amount' => 0];
     }
 
     private function handleSubscriptionUpdated(array $data): void
@@ -246,7 +260,12 @@ final class ProcessWebhookUseCase
             ? (new \DateTimeImmutable())->setTimestamp((int) $data['current_period_end'])
             : $subscription->currentPeriodEnd();
 
-        $canceledAt = ($newStatus === 'canceled') ? new \DateTimeImmutable() : $subscription->canceledAt();
+        $canceledAt = match (true) {
+            $newStatus === 'canceled'                => new \DateTimeImmutable(),
+            ($data['cancel_scheduled'] ?? null) === true  => $subscription->canceledAt() ?? new \DateTimeImmutable(),
+            ($data['cancel_scheduled'] ?? null) === false => null,
+            default                                  => $subscription->canceledAt(),
+        };
 
         $updated = new Subscription(
             $subscription->id(), $subscription->orderId(), $subscription->externalClientId(),
@@ -355,7 +374,7 @@ final class ProcessWebhookUseCase
         $status = $action === 'PAYMENT_FAILED' ? 'failed' : 'success';
         $type = match ($action) {
             'REFUND_PROCESSED'     => 'refund',
-            'SUBSCRIPTION_UPDATED' => 'subscription_event',
+            'SUBSCRIPTION_UPDATED', 'SUBSCRIPTION_CANCELED' => 'subscription_event',
             default                => 'payment',
         };
         

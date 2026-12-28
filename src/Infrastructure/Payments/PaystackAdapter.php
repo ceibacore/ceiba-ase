@@ -20,7 +20,7 @@ use CeibaAse\Infrastructure\Payments\Paystack\PaystackSignature;
  * Webhooks: HMAC-SHA512 of the raw body with the secret key (x-paystack-signature).
  * Test or live mode follows the keys (sk_test_ / sk_live_).
  */
-final class PaystackAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
+final class PaystackAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimeOnlyInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     private readonly PaystackClient $api;
 
