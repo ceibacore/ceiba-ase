@@ -39,7 +39,8 @@ use CeibaAse\Domain\ValueObjects\EntityId;
  * @method static array       getClientInvoices(string $clientId, int $limit = 10)
  * @method static bool        hasActiveAccess(string $clientId, string $planSlug)
  * @method static void        assignCustomPrice(string $clientId, string $planPriceId, float $amount, ?string $validUntil)
- * @method static void        cancelSubscription(string $clientId, string $subscriptionId, bool $atPeriodEnd = true)
+ * @method static array       cancelSubscription(string $clientId, string $subscriptionId, bool $atPeriodEnd = true)
+ * @method static array       resumeSubscription(string $clientId, string $subscriptionId)
  * @method static array       getEnabledGateways()
  * @method static array       getAllGateways()
  * @method static array|null  getGatewayById(string $gatewayId)
@@ -359,39 +360,41 @@ final class AseManager
     }
 
     /**
-     * Admin or user action to cancel a subscription.
+     * Cancels a subscription now, or at the end of its period (canceled_at is set and the status is kept until then).
+     *
+     * @return array{status: string, error?: string} 'failed' when the gateway refuses; nothing changes then
      */
     public static function cancelSubscription(string $clientId, string $subscriptionId, bool $atPeriodEnd = true): array
     {
+        [$sub, $price, $useCase] = self::cancellationOf($clientId, $subscriptionId);
+
+        return $useCase->cancel($sub, $price, $atPeriodEnd);
+    }
+
+    /**
+     * Undoes a cancellation scheduled for the end of the period, while the period lasts.
+     *
+     * @return array{status: string, error?: string}
+     */
+    public static function resumeSubscription(string $clientId, string $subscriptionId): array
+    {
+        [$sub, $price, $useCase] = self::cancellationOf($clientId, $subscriptionId);
+
+        return $useCase->resume($sub, $price);
+    }
+
+    /** @return array{0: \CeibaAse\Domain\Entities\Subscription, 1: ?\CeibaAse\Domain\Entities\PlanPrice, 2: Application\UseCases\CancelSubscription} */
+    private static function cancellationOf(string $clientId, string $subscriptionId): array
+    {
         $manager = self::getInstance();
         $sub = $manager->subscriptionRepo->findById(EntityId::fromString($subscriptionId));
-
         if (!$sub || $sub->externalClientId() !== $clientId) {
             throw new \InvalidArgumentException("Subscription not found or does not belong to client.");
         }
+        // A gateway that was switched off still charges the subscriptions it already has.
+        $adapterFor = fn ($s) => $manager->getGatewayAdapter($s->gatewayId()->uuid(), $manager->planAccountOf($s->planPriceId()), false);
 
-        // 1. Cancel at Gateway level
-        $adapter = $manager->getGatewayAdapter($sub->gatewayId()->uuid(), $manager->planAccountOf($sub->planPriceId()));
-        $result = $adapter->cancelSubscription($sub->externalSubscriptionId(), $atPeriodEnd);
-
-        if (($result['status'] ?? 'failed') === 'failed') {
-            return $result;
-        }
-
-        // 2. Update local state
-        // If not at period end, status is 'canceled'. If at period end, status remains 'active' until webhook.
-        $status = $atPeriodEnd ? 'active' : 'canceled';
-        $canceledAt = (new \DateTimeImmutable())->format('Y-m-d H:i:s');
-
-        \CeibaAse\Shared\Infrastructure\CeibaInstance::get()
-            ->query(\CeibaAse\Infrastructure\Persistence\TableNames::SUBSCRIPTIONS)
-            ->where(['id' => $subscriptionId])
-            ->update([
-                'status' => $status,
-                'canceled_at' => $canceledAt
-            ]);
-
-        return ['status' => 'success'];
+        return [$sub, $manager->planPriceRepo->findById($sub->planPriceId()), new Application\UseCases\CancelSubscription($adapterFor)];
     }
 
     /**
@@ -849,7 +852,7 @@ final class AseManager
         AseEventDispatcher::listen($event, $listener);
     }
 
-    private function getGatewayAdapter(string $gatewayId, ?string $planAccount = null): PaymentGatewayInterface
+    private function getGatewayAdapter(string $gatewayId, ?string $planAccount = null, bool $mustBeActive = true): PaymentGatewayInterface
     {
         $gateway = $this->gatewayRepo->findById(EntityId::fromString($gatewayId));
 
@@ -863,7 +866,7 @@ final class AseManager
             throw new \RuntimeException("Gateway '{$gatewayId}' belongs to another account and cannot charge this plan.");
         }
 
-        if (!$gateway->isActive()) {
+        if ($mustBeActive && !$gateway->isActive()) {
             throw new \RuntimeException("Gateway '{$gatewayId}' is not active.");
         }
 

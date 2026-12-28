@@ -7,7 +7,7 @@ namespace CeibaAse\Infrastructure\Payments;
 use CeibaAse\Domain\Entities\Order;
 use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
 
-final class MockAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
+final class MockAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimeOnlyInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     public function __construct(
         private readonly bool $autoApprove = true

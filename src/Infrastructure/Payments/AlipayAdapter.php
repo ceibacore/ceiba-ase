@@ -17,7 +17,7 @@ use CeibaAse\Domain\Entities\Order;
  *
  * Supported regions: China, Hong Kong, and international Alipay+ partners.
  */
-final class AlipayAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
+final class AlipayAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimeOnlyInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     private const BASE_URL = 'https://open-sea-global.alipay.com';
 

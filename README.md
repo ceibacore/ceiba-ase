@@ -445,6 +445,19 @@ $invoices = AseManager::getClientInvoices($clientId, 10);
 // Returns: [['id', 'invoice_number', 'total', 'status', 'issued_at', ...], ...]
 ```
 
+### Cancelling
+
+```php
+// At the end of the period (default): canceled_at is set and the status is kept until then
+$result = AseManager::cancelSubscription($clientId, $subscriptionId);
+// Undo it while the period lasts
+$result = AseManager::resumeSubscription($clientId, $subscriptionId);
+// Returns: ['status' => 'success'] or ['status' => 'failed', 'error' => '...']; always check it
+```
+
+Only gateways with automatic renewals report the end of the period (`subscription.canceled` with `immediate: false`). For the
+others nothing arrives: the host application ends the service when `current_period_end` passes.
+
 ### Webhook Processing
 
 ```php

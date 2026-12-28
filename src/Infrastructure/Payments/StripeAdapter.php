@@ -15,7 +15,7 @@ use CeibaAse\Domain\Entities\PlanPrice;
  * SECURITY: Webhook signature verification is CRITICAL. All webhook events must be validated
  * against the Stripe webhook secret before processing.
  */
-final class StripeAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
+final class StripeAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\ResumesSubscriptionsInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     public function __construct(
         private readonly string $publishableKey,
@@ -353,36 +353,17 @@ final class StripeAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\G
 
     public function cancelSubscription(string $externalId, bool $atPeriodEnd = true): array
     {
-        $this->init();
-        try {
-            if ($atPeriodEnd) {
-                $sub = \Stripe\Subscription::update($externalId, [
-                    'cancel_at_period_end' => true
-                ]);
-            } else {
-                $sub = \Stripe\Subscription::retrieve($externalId);
-                $sub->cancel();
-            }
+        return (new Stripe\StripeSubscriptions($this->secretKey))->cancel($externalId, $atPeriodEnd);
+    }
 
-            return ['status' => 'success'];
-        } catch (\Exception $e) {
-            return ['status' => 'failed', 'error' => $e->getMessage()];
-        }
+    public function resumeSubscription(string $externalId): array
+    {
+        return (new Stripe\StripeSubscriptions($this->secretKey))->resume($externalId);
     }
 
     public function pauseSubscription(string $externalId): array
     {
-        $this->init();
-        try {
-            \Stripe\Subscription::update($externalId, [
-                'pause_collection' => [
-                    'behavior' => 'void'
-                ]
-            ]);
-            return ['status' => 'success'];
-        } catch (\Exception $e) {
-            return ['status' => 'failed', 'error' => $e->getMessage()];
-        }
+        return (new Stripe\StripeSubscriptions($this->secretKey))->pause($externalId);
     }
 
     /**
