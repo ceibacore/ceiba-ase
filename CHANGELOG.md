@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The project follows [Se
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-28
+
 Cancelling at the end of the period (FEAT-061).
 
 ### Added
