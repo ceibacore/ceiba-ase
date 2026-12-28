@@ -20,7 +20,7 @@ use CeibaAse\Infrastructure\Payments\Razorpay\RazorpaySignature;
  * Webhooks: HMAC-SHA256 of the raw body with the dashboard webhook secret
  * (X-Razorpay-Signature). Subscribe to payment_link.paid and refund.processed.
  */
-final class RazorpayAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
+final class RazorpayAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimeOnlyInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     private readonly RazorpayClient $api;
 

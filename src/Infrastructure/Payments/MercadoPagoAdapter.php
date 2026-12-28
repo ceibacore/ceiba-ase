@@ -16,7 +16,7 @@ use CeibaAse\Domain\Entities\Order;
  *
  * Supported regions: Argentina, Brasil, México, Colombia, Chile, Uruguay, Perú.
  */
-final class MercadoPagoAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
+final class MercadoPagoAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimeOnlyInterface, \CeibaAse\Domain\Gateways\OneTimePaymentGatewayInterface, \CeibaAse\Domain\Gateways\CredentialProbeInterface
 {
     private const BASE_URL = 'https://api.mercadopago.com';
 

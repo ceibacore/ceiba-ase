@@ -44,7 +44,7 @@ final class StripeWebhookAdapter implements WebhookAdapterInterface
         $data = $event['data']['object'] ?? [];
 
         $action = $this->mapTypeToAction($type, $data);
-        $normalizedData = $this->normalizeData($action, $data);
+        $normalizedData = $this->normalizeData($action, $data, $event['data']['previous_attributes'] ?? []);
 
         return new WebhookEvent(
             action: $action,
@@ -64,7 +64,8 @@ final class StripeWebhookAdapter implements WebhookAdapterInterface
                 ? 'INITIAL_PAYMENT' : 'UNKNOWN',
             'checkout.session.async_payment_succeeded' => 'INITIAL_PAYMENT',
             'checkout.session.async_payment_failed' => 'PAYMENT_FAILED',
-            'invoice.payment_succeeded'  => 'RENEWAL_PAYMENT',
+            // The first invoice of a subscription is the checkout that activates it, not a renewal.
+            'invoice.payment_succeeded'  => ($data['billing_reason'] ?? '') === 'subscription_create' ? 'UNKNOWN' : 'RENEWAL_PAYMENT',
             'invoice.payment_failed'     => 'PAYMENT_FAILED',
             'customer.subscription.deleted' => 'SUBSCRIPTION_CANCELED',
             'customer.subscription.updated' => 'SUBSCRIPTION_UPDATED',
@@ -75,11 +76,13 @@ final class StripeWebhookAdapter implements WebhookAdapterInterface
         };
     }
 
-    private function normalizeData(string $action, array $data): array
+    private function normalizeData(string $action, array $data, array $previous = []): array
     {
         // Extract common fields needed by ProcessWebhookUseCase
         $normalized = [
-            'external_subscription_id' => $data['subscription'] ?? ($data['id'] ?? null),
+            'external_subscription_id' => $data['subscription']
+                ?? $data['parent']['subscription_details']['subscription'] // invoices, API 2025-03-31 and later
+                ?? ($data['id'] ?? null),
             'external_transaction_id'  => $data['id'] ?? null,
             // Checkout sessions report amount_total, invoices amount_paid, charges amount;
             // all in the currency's minor unit.
@@ -115,11 +118,26 @@ final class StripeWebhookAdapter implements WebhookAdapterInterface
             $normalized['outcome'] = in_array($data['status'] ?? '', ['won', 'lost'], true) ? $data['status'] : null;
         }
 
+        // The period that was paid is the one of the invoice's lines; the invoice's own is the period before it.
+        if ($action === 'RENEWAL_PAYMENT') {
+            $periods = array_filter(array_column($data['lines']['data'] ?? [], 'period'), fn ($p) => ($p['end'] ?? 0) > ($p['start'] ?? 0));
+            if ($periods !== []) {
+                usort($periods, fn ($a, $b) => $b['end'] <=> $a['end']);
+                $normalized['period_start'] = '@' . $periods[0]['start'];
+                $normalized['period_end'] = '@' . $periods[0]['end'];
+            }
+        }
+
         // Specific mappings for SUBSCRIPTION_UPDATED
         if ($action === 'SUBSCRIPTION_UPDATED') {
             $normalized['new_status'] = $data['status'] ?? null;
-            $normalized['current_period_start'] = $data['current_period_start'] ?? null;
-            $normalized['current_period_end'] = $data['current_period_end'] ?? null;
+            $normalized['current_period_start'] = $data['current_period_start'] ?? $data['items']['data'][0]['current_period_start'] ?? null;
+            $normalized['current_period_end'] = $data['current_period_end'] ?? $data['items']['data'][0]['current_period_end'] ?? null;
+            // Cancellation scheduled (true) or undone (false) at Stripe; null when this event says nothing about it.
+            // Undone only when the event itself changed it: a late notice must not undo a newer cancellation.
+            $scheduled = ($data['cancel_at_period_end'] ?? false) === true || !empty($data['cancel_at']);
+            $changed = array_key_exists('cancel_at_period_end', $previous) || array_key_exists('cancel_at', $previous);
+            $normalized['cancel_scheduled'] = $scheduled ? true : ($changed ? false : null);
         }
 
         return $normalized;

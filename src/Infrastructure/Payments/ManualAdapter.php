@@ -16,7 +16,7 @@ use CeibaAse\Domain\Gateways\PaymentGatewayInterface;
  * adapter itself: a person reviews the transfer and calls AseManager::confirmManualOrder()
  * or AseManager::renewManualSubscription(). Webhooks are always rejected.
  */
-final class ManualAdapter implements PaymentGatewayInterface, CredentialProbeInterface
+final class ManualAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimeOnlyInterface, CredentialProbeInterface
 {
     public const PROVIDER = 'manual';
 

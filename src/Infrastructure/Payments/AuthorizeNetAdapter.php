@@ -28,7 +28,7 @@ use CeibaAse\Infrastructure\Payments\AuthorizeNet\AuthorizeNetWebhooksApi;
  * for a fresh 15-minute token (checkoutForm) and POSTs it to the hosted page. One-time card
  * payments only; one currency per account. Webhooks: X-ANET-Signature with the Signature Key.
  */
-final class AuthorizeNetAdapter implements PaymentGatewayInterface, OneTimePaymentGatewayInterface, CredentialProbeInterface,
+final class AuthorizeNetAdapter implements PaymentGatewayInterface, \CeibaAse\Domain\Gateways\OneTimeOnlyInterface, OneTimePaymentGatewayInterface, CredentialProbeInterface,
     FormPostCheckoutInterface, WebhookRegistrationInterface
 {
     public const PROVIDER = 'authorizenet';
