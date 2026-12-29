@@ -2,13 +2,19 @@
 
 namespace CeibaAse\WebhookManagement\Infrastructure\Adapters;
 
+use CeibaAse\Shared\Infrastructure\AppTag;
 use CeibaAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\WebhookManagement\Domain\WebhookSignatureException;
 use CeibaAse\Domain\ValueObjects\MinorUnits;
 
 final class StripeWebhookAdapter implements WebhookAdapterInterface
 {
     public function parse(string $payload, array $headers, array $config): WebhookEvent
     {
+        if (empty($config['webhook_secret'])) {
+            throw new \Exception("Missing Stripe webhook_secret in configuration");
+        }
+
         // Hosts pass headers either as strings or as arrays of values (Symfony/Laravel).
         $sigHeader = null;
         foreach (['stripe-signature', 'Stripe-Signature', 'STRIPE_SIGNATURE'] as $name) {
@@ -23,19 +29,15 @@ final class StripeWebhookAdapter implements WebhookAdapterInterface
         }
         
         if (!$sigHeader) {
-            throw new \Exception("Missing stripe-signature header");
+            throw new WebhookSignatureException("Missing stripe-signature header");
         }
         
-        if (empty($config['webhook_secret'])) {
-            throw new \Exception("Missing Stripe webhook_secret in configuration");
-        }
-
         try {
             $stripeEvent = \Stripe\Webhook::constructEvent($payload, $sigHeader, $config['webhook_secret']);
         } catch (\UnexpectedValueException $e) {
             throw new \Exception("Invalid payload");
         } catch (\Stripe\Exception\SignatureVerificationException $e) {
-            throw new \Exception("Invalid signature");
+            throw new WebhookSignatureException("Invalid signature");
         }
         
         $event = $stripeEvent->toArray();
@@ -88,6 +90,7 @@ final class StripeWebhookAdapter implements WebhookAdapterInterface
             // all in the currency's minor unit.
             'amount'                   => MinorUnits::fromMinor($data['amount_total'] ?? $data['amount_paid'] ?? $data['amount'] ?? 0, (string) ($data['currency'] ?? 'usd')),
             'currency'                 => strtoupper((string) ($data['currency'] ?? 'usd')),
+            'app_tag'                  => self::appTag($data),
             'raw_payload'              => $data
         ];
 
@@ -141,5 +144,19 @@ final class StripeWebhookAdapter implements WebhookAdapterInterface
         }
 
         return $normalized;
+    }
+
+    /** The application that made the sale: its tag comes back in a different place in each object and API version. */
+    private static function appTag(array $data): ?string
+    {
+        $places = [$data['metadata'] ?? null, $data['subscription_details']['metadata'] ?? null,
+            $data['parent']['subscription_details']['metadata'] ?? null, ...array_column($data['lines']['data'] ?? [], 'metadata')];
+        foreach ($places as $metadata) {
+            if (is_array($metadata) && is_string($metadata[AppTag::KEY] ?? null)) {
+                return $metadata[AppTag::KEY];
+            }
+        }
+
+        return null;
     }
 }

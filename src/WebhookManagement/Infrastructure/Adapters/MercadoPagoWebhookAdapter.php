@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace CeibaAse\WebhookManagement\Infrastructure\Adapters;
 
 use CeibaAse\WebhookManagement\Domain\WebhookEvent;
+use CeibaAse\WebhookManagement\Domain\WebhookSignatureException;
 use CeibaAse\Infrastructure\Payments\MercadoPago\MercadoPagoSignature;
 
 /**
@@ -38,13 +39,16 @@ final class MercadoPagoWebhookAdapter implements WebhookAdapterInterface
         if ($dataId === '') {
             throw new \Exception('Payload missing data.id');
         }
+        if (trim((string) ($config['webhook_secret'] ?? '')) === '') {
+            throw new \Exception('MercadoPago: webhook secret is not configured');
+        }
         try {
             MercadoPagoSignature::verify(
                 $headers, $dataId, (string) ($config['webhook_secret'] ?? ''),
                 (int) ($config['signature_tolerance'] ?? MercadoPagoSignature::DEFAULT_TOLERANCE)
             );
         } catch (\InvalidArgumentException $e) {
-            throw new \Exception($e->getMessage());
+            throw new WebhookSignatureException($e->getMessage(), 0, $e);
         }
 
         // ── Fetch full payment details ───────────────────────────

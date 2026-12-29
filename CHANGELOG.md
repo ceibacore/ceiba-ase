@@ -4,6 +4,24 @@ All notable changes to this project are documented here. The project follows [Se
 
 ## [Unreleased]
 
+Two applications on one Stripe account (FEAT-069).
+
+### Added
+- `ASE_APP` (passed to `Ase::boot()`, or from the environment): name of the application. Stripe sales carry it as `ase_app` in the metadata of
+  the session, the subscription and the payment.
+- A platform notice tagged by another application is accepted and leaves nothing. A sale in this database is always handled, whatever its tag.
+
+### Changed
+- A platform notice that matches no sale is accepted and recorded once as `webhook.unmatched`, with a null `account_ref`. It threw
+  "Order not found." or "Subscription not found for renewal.", so the provider retried it. An initial payment or renewal tagged with this
+  application's own name still throws.
+- A missing or wrong signature of Stripe, PayPal or MercadoPago throws `WebhookSignatureException`, as with the other gateways. A gateway
+  without its secret still throws a plain exception.
+
+### Fixed
+- Failed charges, refunds and updates of unknown subscriptions were written to the transaction log as client "unknown", with the original content.
+- A repeated `webhook.unmatched` notice was recorded again, and one with a long provider id did not fit in `aggregate_id`.
+
 ## [2.5.0] - 2026-12-28
 
 Cancelling at the end of the period (FEAT-061).

@@ -826,6 +826,7 @@ Add to `.env`:
 ```bash
 GATEWAY_ENCRYPTION_KEY=        # 32-byte base64 key (generate: php -r "echo base64_encode(random_bytes(32));")
 GATEWAY_CSRF_SECRET=            # HMAC secret (falls back to GATEWAY_SERVICE_SECRET)
+ASE_APP=                        # Name of this application; needed when several share one Stripe account
 ```
 ## Troubleshooting
 

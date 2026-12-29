@@ -10,9 +10,12 @@ use CeibaAse\Domain\Entities\Payment;
 use CeibaAse\Domain\ValueObjects\AccountRef;
 use CeibaAse\Domain\ValueObjects\EntityId;
 use CeibaAse\Infrastructure\Http\WebhookUrls;
+use CeibaAse\WebhookManagement\Domain\NoticeOwner;
 use CeibaAse\WebhookManagement\Domain\WebhookEvent;
 use Ramsey\Uuid\Uuid;
+use CeibaAse\WebhookManagement\Application\NoticeOwnership;
 use CeibaAse\WebhookManagement\Application\ProcessWebhookUseCase;
+use CeibaAse\WebhookManagement\Application\UnmatchedNotices;
 use CeibaAse\WebhookManagement\Infrastructure\Adapters\StripeWebhookAdapter;
 use CeibaAse\WebhookManagement\Infrastructure\Adapters\PayPalWebhookAdapter;
 use CeibaAse\WebhookManagement\Infrastructure\Adapters\MercadoPagoWebhookAdapter;
@@ -42,8 +45,9 @@ final class WebhookManager
      *  - the one-time payment it refers to (ase_payments), which must belong to that same
      *    account (ProcessPaymentEvent);
      *  - otherwise, for the platform account only, the plan subscription flow.
-     * Events of an account that match no payment are acknowledged and recorded in the outbox
-     * as webhook.unmatched (orphans, for reconciliation).
+     * Events that match no sale are acknowledged and recorded in the outbox as webhook.unmatched
+     * (orphans, for reconciliation), except those another application tagged as its own on a
+     * shared platform account: they are only acknowledged (NoticeOwnership).
      *
      * @param string $payload Raw body from request
      * @param array  $headers Headers from request
@@ -98,25 +102,19 @@ final class WebhookManager
             return self::createUseCase()->execute($event);
         }
 
-        if ($accountRef !== null) {
-            // Acknowledged (the provider must not retry forever) but kept for reconciliation.
-            if ($event->action !== 'UNKNOWN') {
-                \CeibaAse\Infrastructure\Events\AseEventDispatcher::recordOutbox('webhook.unmatched', [
-                    'provider' => $providerKey,
-                    'account_ref' => $accountRef,
-                    'external_id' => $event->externalId,
-                    'action' => $event->action,
-                    'amount' => $event->data['amount'] ?? null,
-                    'currency' => $event->data['currency'] ?? null,
-                    'reference' => (string) ($event->data['internal_order_id'] ?? $event->data['refund_reference'] ?? $event->data['external_transaction_id'] ?? ''),
-                ], 'webhook', $providerKey . ':' . $event->externalId);
+        // 5. No sale of this account. The platform account may be shared with other applications.
+        if ($accountRef === null) {
+            $notice = (new NoticeOwnership($ase->orderRepo, $ase->subscriptionRepo))->of($event);
+            if (NoticeOwnership::mustBeApplied($notice, $event)) {
+                return self::createUseCase()->execute($event);
             }
-            error_log(sprintf('ASE webhook: %s event %s of account %s matches no payment; recorded as webhook.unmatched.', $providerKey, $event->externalId, $accountRef));
-            return true;
+            if ($notice === NoticeOwner::Foreign) {
+                return true; // the application that made the sale handles it
+            }
         }
+        UnmatchedNotices::record($providerKey, $event, $accountRef);
 
-        // 5. Platform events of plans not known yet (e.g. a subscription created at the provider).
-        return self::createUseCase()->execute($event);
+        return true;
     }
 
     /**
