@@ -32,6 +32,7 @@ final class StripeCheckout
         // Determine mode and recurring options from PlanPrice
         $productName = 'Subscription';
         $mode = 'payment';
+        $trialDays = 0;
         $priceData = [
             'currency' => strtolower($order->amount()->currency()->toString()),
             'product_data' => [
@@ -52,6 +53,7 @@ final class StripeCheckout
                 }
                 if ($planPrice->type() === 'recurring') {
                     $mode = 'subscription';
+                    $trialDays = $planPrice->trialDays();
                     $priceData['recurring'] = [
                         'interval'       => $planPrice->interval() ?? 'month',
                         'interval_count' => $planPrice->intervalCount() ?? 1,
@@ -77,6 +79,10 @@ final class StripeCheckout
         if (AppTag::metadata() !== []) {
             // Stripe copies this to each invoice of the subscription, or to the charge and its refunds.
             $sessionParams[$mode === 'subscription' ? 'subscription_data' : 'payment_intent_data'] = ['metadata' => AppTag::metadata()];
+        }
+
+        if ($trialDays > 0) {
+            $sessionParams['subscription_data']['trial_period_days'] = $trialDays; // the first charge comes after the trial
         }
 
         if ($stripeCustomerId) {

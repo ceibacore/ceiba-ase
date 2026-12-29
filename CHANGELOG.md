@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.6.1] - 2026-12-29
+
+### Fixed
+- The trial days of a price reach Stripe. They were only stored here, so the customer was charged at once for a plan sold with free days.
+- A subscription whose first payment was a real charge starts `active` with a full period, even if its price offers a trial. It started
+  `trialing` and ended with the trial.
+
 ## [2.6.0] - 2026-12-28
 
 Two applications on one Stripe account (FEAT-069).

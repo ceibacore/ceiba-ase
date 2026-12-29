@@ -110,8 +110,9 @@ final class ProcessWebhookUseCase
 
         $now = new \DateTimeImmutable();
         $trialDays = $planPrice->trialDays();
-        
-        if ($trialDays > 0 && $planPrice->type() === 'recurring') {
+
+        // Whoever was charged at once has bought a full period, even if the price offers a trial.
+        if ($trialDays > 0 && $planPrice->type() === 'recurring' && (float) $data['amount'] <= 0.0) {
             $periodStart = $now;
             $periodEnd = $now->modify("+{$trialDays} day");
             $status = 'trialing';
