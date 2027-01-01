@@ -46,6 +46,7 @@ final class ProcessGatewayFormSubmission
         string $csrfToken,
         string $userId,
         array  $existing = [],
+        ?string $locale = null,
     ): GatewayFormConfiguredEvent {
         // 1. Validate submission (CSRF + field rules)
         $result = GatewayFormManager::processSubmission(
@@ -54,6 +55,7 @@ final class ProcessGatewayFormSubmission
             csrfToken:  $csrfToken,
             userId:     $userId,
             existing:   $existing,
+            locale:     $locale,
         );
 
         // 2. Build the domain event
