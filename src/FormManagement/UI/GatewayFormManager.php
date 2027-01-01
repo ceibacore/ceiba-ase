@@ -5,25 +5,14 @@ declare(strict_types=1);
 namespace CeibaAse\FormManagement\UI;
 
 use CeibaAse\FormManagement\Domain\FieldDefinition;
-use CeibaAse\FormManagement\Domain\FieldType;
-use CeibaAse\FormManagement\Domain\GatewayFormDefinitionInterface;
 use CeibaAse\FormManagement\Infrastructure\GatewayFormRegistry;
+use CeibaAse\FormManagement\Texts\FormTexts;
 
 /**
  * GatewayFormManager — Gateway configuration form handler.
  *
- * Extends AbstractFormManager, which provides:
- *  · CSRF token generation and validation
- *  · HTML escaping (e())
- *  · Generic field renderer (renderField)
- *  · Custom PHP template renderer
- *
- * This class adds gateway-specific behaviour:
- *  · Resolves providers via GatewayFormRegistry
- *  · Sensitive credential masking (maskCredentials)
- *  · Field-by-field validation with merge of existing credentials
- *  · Inline "Enable this gateway" checkbox
- *  · Custom template registry per provider
+ * Resolves the gateway in GatewayFormRegistry, draws its form, checks what is submitted (SubmissionValidator) and masks the
+ * stored secrets. A provider can have its own PHP template.
  *
  * Typical usage:
  *
@@ -65,9 +54,9 @@ final class GatewayFormManager extends AbstractFormManager
      *
      * @return array{provider:string, label:string, version:string, groups:array[], fields:array[]}
      */
-    public static function getFormSchema(string $provider): array
+    public static function getFormSchema(string $provider, ?string $locale = null): array
     {
-        $def = GatewayFormRegistry::get($provider);
+        $def = (new FormTexts($locale))->localize(GatewayFormRegistry::get($provider));
 
         return [
             'provider' => $def->provider(),
@@ -91,6 +80,7 @@ final class GatewayFormManager extends AbstractFormManager
      * @param string $csrfToken   Token from generateCsrfToken()
      * @param array  $attrs       Extra HTML attributes for <form>
      * @param bool   $isEdit      Whether we are editing an existing record (enables masking).
+     * @param ?string $locale     'es' or 'en'. Without it each form keeps the words of its definition.
      *
      * @return string Complete HTML fragment.
      */
@@ -101,8 +91,10 @@ final class GatewayFormManager extends AbstractFormManager
         string $csrfToken = '',
         array $attrs = [],
         bool $isEdit = false,
+        ?string $locale = null,
     ): string {
-        $def = GatewayFormRegistry::get($provider);
+        $texts = new FormTexts($locale);
+        $def = $texts->localize(GatewayFormRegistry::get($provider));
 
         $template = self::$templates[$provider] ?? null;
         if ($template !== null) {
@@ -112,7 +104,7 @@ final class GatewayFormManager extends AbstractFormManager
         }
 
         // Default renderer receives actual values — renderField() handles masking UX
-        return self::renderDefaultForm($def, $values, $errors, $csrfToken, $attrs, $isEdit);
+        return DefaultFormView::render($def, $values, $errors, $csrfToken, $attrs, $isEdit, $texts);
     }
 
     // =========================================================================
@@ -134,6 +126,7 @@ final class GatewayFormManager extends AbstractFormManager
      * @param string $csrfToken Token from the hidden form field
      * @param string $userId    User ID for CSRF validation
      * @param array  $existing  Existing decrypted credentials. Pass [] for new gateways.
+     * @param ?string $locale   Language of the errors, as in renderForm().
      *
      * @return array{credentials: array, is_active: bool}
      *
@@ -145,127 +138,19 @@ final class GatewayFormManager extends AbstractFormManager
         string $csrfToken,
         string $userId,
         array $existing = [],
+        ?string $locale = null,
     ): array {
+        $texts = new FormTexts($locale);
+
         // 1. CSRF
         $action = "gateway:{$provider}";
         if (!self::validateCsrfToken($csrfToken, $userId, $action)) {
             throw new GatewayFormException(
-                'Invalid or expired security token. Please reload the page.'
+                $texts->form('expired')
             );
         }
 
-        $def = GatewayFormRegistry::get($provider);
-        $errors = [];
-        $clean = [];
-
-        // 2. Field-by-field validation
-        foreach ($def->fields() as $field) {
-            $name = $field->name();
-            $value = $postData[$name] ?? null;
-
-            // Normalize checkbox: 'on'/'1'/true → true, absent → false
-            if ($field->type() === FieldType::CHECKBOX) {
-                $clean[$name] = in_array($value, ['on', '1', 'true', 1, true], strict: false);
-                continue;
-            }
-
-            // Sensitive field: empty submit input = keep existing (new UX: no sentinel needed)
-            if ($field->isSensitive()) {
-                $submitted = trim((string) $value);
-                if ($submitted === '') {
-                    $clean[$name] = $existing[$name] ?? '';
-                    if ($field->isRequired() && empty($clean[$name])) {
-                        $errors[$name] = "{$field->label()} is required.";
-                    }
-                    continue;
-                }
-                $value = $submitted;
-            }
-
-            $value = trim((string) $value);
-
-            // Required check
-            if ($field->isRequired() && $value === '') {
-                $errors[$name] = "{$field->label()} is required.";
-                continue;
-            }
-
-            // Skip further validation on empty optional fields
-            if ($value === '') {
-                $clean[$name] = '';
-                continue;
-            }
-
-            $rules = $field->validation();
-
-            // Pattern validation
-            if (!empty($rules['pattern'])) {
-                $regex = '/' . str_replace('/', '\/', $rules['pattern']) . '/';
-                if (preg_match($regex, $value) !== 1) {
-                    $errors[$name] = "{$field->label()} has an invalid format.";
-                    continue;
-                }
-            }
-
-            // Length validation
-            $len = mb_strlen($value);
-            if (isset($rules['minLength']) && $len < (int) $rules['minLength']) {
-                $errors[$name] = "{$field->label()} must be at least {$rules['minLength']} characters.";
-                continue;
-            }
-            if (isset($rules['maxLength']) && $len > (int) $rules['maxLength']) {
-                $errors[$name] = "{$field->label()} must not exceed {$rules['maxLength']} characters.";
-                continue;
-            }
-
-            // Enum validation (SELECT)
-            if (!empty($rules['enum']) && !in_array($value, (array) $rules['enum'], strict: true)) {
-                $errors[$name] = "{$field->label()} contains an invalid selection.";
-                continue;
-            }
-
-            $clean[$name] = $value;
-        }
-
-        if (!empty($errors)) {
-            throw new GatewayFormException(
-                'Validation failed: ' . implode(' ', $errors),
-                $errors,
-            );
-        }
-
-        // 3. Resolve is_active — absent checkbox = unchecked = false
-        $isActive = $existing['is_active'] ?? true;
-        if (isset($postData['is_active'])) {
-            $isActive = in_array($postData['is_active'], ['on', '1', 'true', 1, true], strict: false);
-        } elseif (isset($postData['_token'])) {
-            $isActive = false;
-        }
-
-        // 4. Strict activation rule: Cannot activate gateway if not configured
-        if ($isActive) {
-            $isConfigured = true;
-            foreach ($def->fields() as $field) {
-                if ($field->isRequired()) {
-                    $val = $clean[$field->name()] ?? '';
-                    if ($val === '') {
-                        $isConfigured = false;
-                        break;
-                    }
-                }
-            }
-            if (!$isConfigured) {
-                throw new GatewayFormException(
-                    "No puedes activar la pasarela {$provider} sin haber guardado sus credenciales obligatorias previamente.",
-                    ['is_active' => 'Debes configurar las credenciales obligatorias antes de activar la pasarela.']
-                );
-            }
-        }
-
-        return [
-            'credentials' => $clean,
-            'is_active' => $isActive,
-        ];
+        return (new SubmissionValidator($texts))->validate($provider, $postData, $existing);
     }
 
     // =========================================================================
@@ -309,100 +194,5 @@ final class GatewayFormManager extends AbstractFormManager
         }
 
         self::$templates[$provider] = $absolutePath;
-    }
-
-    // =========================================================================
-    // Default HTML renderer (internal)
-    // =========================================================================
-
-    private static function renderDefaultForm(
-        GatewayFormDefinitionInterface $def,
-        array $values,
-        array $errors,
-        string $csrfToken,
-        array $attrs,
-        bool $isEdit,
-    ): string {
-        $provider = self::e($def->provider());
-        $action = self::e($attrs['action'] ?? '');
-        $method = self::e($attrs['method'] ?? 'POST');
-        $class = self::e($attrs['class'] ?? 'ase-gateway-form');
-        $id = self::e($attrs['id'] ?? "ase-form-{$provider}");
-
-        $extraAttr = self::buildExtraAttributes($attrs, ['action', 'method', 'class', 'id']);
-
-        // Bucket fields into groups vs. ungrouped
-        $groups = $def->groups();
-        $groupedFields = [];
-        $ungrouped = [];
-
-        foreach ($def->fields() as $field) {
-            $grp = $field->group();
-            if ($grp !== null) {
-                $groupedFields[$grp][] = $field;
-            } else {
-                $ungrouped[] = $field;
-            }
-        }
-
-        $enable = isset($values['is_active']) ? (bool) $values['is_active'] : false;
-
-        usort($groups, fn($a, $b) => ($a['order'] ?? 0) <=> ($b['order'] ?? 0));
-
-        ob_start();
-        ?>
-        <form id="<?= $id ?>" method="<?= $method ?>" action="<?= $action ?>" class="<?= $class ?>"
-            data-ase-gateway-form="<?= $provider ?>" <?= $extraAttr ?> novalidate>
-            <input type="hidden" name="_token" value="<?= self::e($csrfToken) ?>">
-            <input type="hidden" name="_provider" value="<?= $provider ?>">
-
-            <?php foreach ($groups as $group): ?>
-                <?php $gFields = $groupedFields[$group['id']] ?? []; ?>
-                <?php if (!empty($gFields)): ?>
-                    <fieldset class="ase-form-group" data-group="<?= self::e($group['id']) ?>">
-                        <legend class="ase-form-group__title"><?= self::e($group['title']) ?></legend>
-                        <?php foreach ($gFields as $field): ?>
-                            <?= self::renderField(
-                                $field,
-                                $values[$field->name()] ?? null,
-                                $isEdit,
-                                $errors[$field->name()] ?? null
-                            ) ?>
-                        <?php endforeach; ?>
-                    </fieldset>
-                <?php endif; ?>
-            <?php endforeach; ?>
-
-            <?php if (!empty($ungrouped)): ?>
-                <div class="ase-form-fields">
-                    <?php foreach ($ungrouped as $field): ?>
-                        <?= self::renderField(
-                            $field,
-                            $values[$field->name()] ?? null,
-                            $isEdit,
-                            $errors[$field->name()] ?? null
-                        ) ?>
-                    <?php endforeach; ?>
-                </div>
-            <?php endif; ?>
-
-            <div class="ase-form-fields ase-form-fields--system">
-                <div class="ase-field ase-field--system">
-                    <label class="ase-field__checkbox-label">
-                        <input type="checkbox" name="is_active" class="ase-field__checkbox" <?= $enable ? 'checked' : '' ?>>
-                        Enable this gateway
-                    </label>
-                </div>
-            </div>
-
-            <div class="ase-form-actions">
-                <button type="submit" class="ase-btn ase-btn--primary">
-                    <?= $isEdit ? 'Update Gateway' : 'Save Gateway' ?>
-                </button>
-            </div>
-        </form>
-        <?= self::injectJsOnce() ?>
-        <?php
-        return (string) ob_get_clean();
     }
 }

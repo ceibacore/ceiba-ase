@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- The gateway credential forms and their errors in Spanish and English (FEAT-080): `renderForm()`, `processSubmission()`, `getFormSchema()` and
+  `ProcessGatewayFormSubmission::execute()` take a `locale`. Without it the definitions keep their own words, as before.
+
+### Changed
+- The form classes are split into smaller ones. The public methods are the same. The labels of the show and copy buttons are in English when no
+  locale is given: they were in Spanish inside an English form.
+
 ## [2.6.1] - 2026-12-29
 
 ### Fixed
