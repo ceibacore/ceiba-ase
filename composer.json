@@ -2,7 +2,7 @@
     "name": "ceibacore/ceiba-ase",
     "description": "Agnostic Subscription Engine (ASE) for Ceiba Core ecosystem",
     "type": "library",
-    "license": "MIT",
+    "license": "proprietary",
     "require": {
         "php": "^8.1",
         "ramsey/uuid": "^4.7",

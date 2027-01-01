@@ -365,7 +365,7 @@ ceiba-ase/
 ├── composer.json
 ├── phpunit.xml
 ├── README.md                        ← This file (production docs)
-└── LICENSE (MIT)
+└── LICENSE (proprietary)
 ```
 
 ---
@@ -866,7 +866,7 @@ ASE is production-ready and battle-tested. For issues or enhancements, open an i
 
 ## License
 
-MIT — © Ceiba Bookstores (2026)
+Proprietary. See [LICENSE](LICENSE).
 
 **Status:** ✅ Production Ready (v1.0.0)
 
