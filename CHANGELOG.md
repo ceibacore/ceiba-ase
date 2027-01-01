@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+- **License:** proprietary (it was MIT), the same in every file that declares one (FEAT-082). Copies of earlier versions keep the terms they
+  were received with.
+
 ## [2.7.0] - 2027-01-01
 
 ### Added
