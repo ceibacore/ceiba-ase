@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [2.7.0] - 2027-01-01
 
 ### Added
 - The gateway credential forms and their errors in Spanish and English (FEAT-080): `renderForm()`, `processSubmission()`, `getFormSchema()` and
